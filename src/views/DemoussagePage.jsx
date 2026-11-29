@@ -2,6 +2,7 @@
 import React from "react";
 import { COMMUNES, COMPANY } from "@/lib/siteData";
 import { COMMUNE_DATA } from "@/lib/communeData";
+import { RENK_METIERS } from "@/lib/renkMetiers";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
@@ -59,7 +60,8 @@ function getDemoussageContent(commune) {
   const name = commune.name
   const code = commune.code
   const nearby = commune.nearby
-  const data = COMMUNE_DATA[commune.slug] || {}
+  // Textes propres au métier écrits par Renk (src/lib/renkMetiers.js), sinon les textes de la commune.
+  const data = { ...(COMMUNE_DATA[commune.slug] || {}), ...((RENK_METIERS[commune.slug] || {}).demoussage || {}) }
 
   const geo = data.geo || `${name} est une commune de Haute-Savoie (${code}) desservie par RT Toiture 74.`
   const climat = data.climat || `Le climat de ${name} est typique de la Haute-Savoie : précipitations importantes, cycles gel-dégel et hygrométrie élevée favorisant la pousse des mousses.`
