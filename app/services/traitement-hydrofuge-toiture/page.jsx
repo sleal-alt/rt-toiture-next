@@ -331,7 +331,7 @@ export default function TraitementHydrofugePage() {
             Sélectionnez votre commune pour accéder à la page dédiée : tarifs indicatifs, spécificités locales et exemples de réalisations hydrofuge à proximité.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-            {communesDe('hydrofuge').map(c => (
+            {communesDe('hydrofuge').sort((a, b) => a.name.localeCompare(b.name)).map(c => (
               <Link
                 key={c.slug}
                 href={`/hydrofuge-toiture/${c.slug}`}
