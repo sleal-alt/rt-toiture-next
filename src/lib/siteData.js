@@ -123,6 +123,7 @@ export const COMMUNES = [
   { slug: "messery", name: "Messery", code: "74140", nearby: ["Yvoire", "Nernier", "Chens-sur-Léman"] },
   { slug: "poisy", name: "Poisy", code: "74330", nearby: ["Annecy", "Épagny-Metz-Tessy", "Pringy"] },
   { slug: "epagny-metz-tessy", name: "Épagny-Metz-Tessy", code: "74330", nearby: ["Poisy", "Annecy", "Cran-Gevrier"] },
+  { slug: "rumilly", name: "Rumilly", code: "74150", nearby: ["Sales","Moye","Massingy"], metiers: ["couvreur"] },
 ];
 
 // Métiers publiés par commune (Renk) : sans « metiers », la commune a ses 4 pages.
