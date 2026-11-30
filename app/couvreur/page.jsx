@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { COMMUNES, COMPANY } from '@/lib/siteData'
+import { COMMUNES, COMPANY, communesDe } from '@/lib/siteData'
 import { MapPin, ArrowRight, Phone, Shield, Award, Clock, Check } from 'lucide-react'
 
 export const metadata = {
@@ -42,7 +42,7 @@ export default function CouvreurIndexPage() {
             Couvreur Haute-Savoie — Artisan RGE Certifié
           </h1>
           <p className="text-white/70 text-lg max-w-2xl mx-auto">
-            RT Toiture 74 intervient dans {COMMUNES.length} communes du département 74. Démoussage, hydrofuge, réfection toiture et zinguerie. Devis gratuit sous 24h, garantie décennale.
+            RT Toiture 74 intervient dans {communesDe('couvreur').length} communes du département 74. Démoussage, hydrofuge, réfection toiture et zinguerie. Devis gratuit sous 24h, garantie décennale.
           </p>
           <div className="mt-8">
             <a href={COMPANY.phoneTel}>
@@ -105,7 +105,7 @@ export default function CouvreurIndexPage() {
           <h2 className="font-heading text-xl font-bold mb-6">Zones d'intervention principales</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
             {ZONES_PRINCIPALES.map(z => {
-              const commune = COMMUNES.find(c => c.name === z.name)
+              const commune = communesDe('couvreur').find(c => c.name === z.name)
               return commune ? (
                 <Link key={z.name} href={`/couvreur/${commune.slug}`}
                   className="p-4 bg-card border border-border/50 rounded-xl hover:border-primary/40 hover:shadow-sm transition group">
@@ -125,13 +125,13 @@ export default function CouvreurIndexPage() {
       <section className="py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-heading text-2xl font-bold mb-3 text-center">
-            Nos {COMMUNES.length} communes d'intervention en Haute-Savoie
+            Nos {communesDe('couvreur').length} communes d'intervention en Haute-Savoie
           </h2>
           <p className="text-center text-muted-foreground mb-10 max-w-2xl mx-auto">
             Sélectionnez votre commune pour accéder à la page dédiée avec les spécificités locales, les matériaux recommandés et nos réalisations dans votre secteur.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-            {COMMUNES.sort((a, b) => a.name.localeCompare(b.name)).map(commune => (
+            {communesDe('couvreur').sort((a, b) => a.name.localeCompare(b.name)).map(commune => (
               <Link
                 key={commune.slug}
                 href={`/couvreur/${commune.slug}`}
