@@ -1,8 +1,11 @@
 import ZingueurPage from '@/views/ZingueurPage'
-import { COMMUNES } from '@/lib/siteData'
+import { COMMUNES, communesDe } from '@/lib/siteData'
+
+// Seules les pages publiées existent (une commune peut n'avoir que certains métiers).
+export const dynamicParams = false
 
 export async function generateStaticParams() {
-  return COMMUNES.map(c => ({ slug: c.slug }))
+  return communesDe('zingueur').map(c => ({ slug: c.slug }))
 }
 
 export async function generateMetadata({ params }) {

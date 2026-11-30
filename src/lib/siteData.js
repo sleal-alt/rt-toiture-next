@@ -125,6 +125,9 @@ export const COMMUNES = [
   { slug: "epagny-metz-tessy", name: "Épagny-Metz-Tessy", code: "74330", nearby: ["Poisy", "Annecy", "Cran-Gevrier"] },
 ];
 
+// Métiers publiés par commune (Renk) : sans « metiers », la commune a ses 4 pages.
+export const communesDe = (metier) => COMMUNES.filter((c) => !c.metiers || c.metiers.includes(metier));
+
 export const TESTIMONIALS = [
   { name: "Marie L.", location: "Annecy", rating: 5, text: "Travail impeccable sur notre toiture. Timothée est ponctuel, professionnel et le résultat est parfait. Notre toit a retrouvé sa jeunesse ! Je recommande vivement.", service: "Démoussage et traitement hydrofuge" },
   { name: "Pierre D.", location: "Bonneville", rating: 5, text: "Intervention rapide suite à une fuite après les fortes pluies. Réparation efficace et durable. Un artisan de confiance qui connaît son métier.", service: "Réparation toiture" },

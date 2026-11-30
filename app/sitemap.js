@@ -1,4 +1,4 @@
-import { SERVICES, COMMUNES } from '@/lib/siteData'
+import { SERVICES, COMMUNES, communesDe } from '@/lib/siteData'
 import { BLOG_ARTICLES } from '@/lib/blogContent'
 
 const BASE = 'https://www.rt-toiture74.fr'
@@ -42,7 +42,7 @@ export default function sitemap() {
     priority: 0.92,
   }))
 
-  const communePages = COMMUNES.map(c => ({
+  const communePages = communesDe('couvreur').map(c => ({
     url: `${BASE}/couvreur/${c.slug}`,
     lastModified: NOW,
     changeFrequency: 'monthly',
@@ -51,7 +51,7 @@ export default function sitemap() {
 
   const zingueurPages = [
     { url: `${BASE}/zingueur`, lastModified: NOW, changeFrequency: 'monthly', priority: 0.90 },
-    ...COMMUNES.map(c => ({
+    ...communesDe('zingueur').map(c => ({
       url: `${BASE}/zingueur/${c.slug}`,
       lastModified: NOW,
       changeFrequency: 'monthly',
@@ -67,7 +67,7 @@ export default function sitemap() {
   }))
 
   const demoussagePages = [
-    ...COMMUNES.map(c => ({
+    ...communesDe('demoussage').map(c => ({
       url: `${BASE}/demoussage-toiture/${c.slug}`,
       lastModified: NOW,
       changeFrequency: 'monthly',

@@ -2,7 +2,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { COMPANY, SERVICES, COMMUNES } from "@/lib/siteData";
+import { COMPANY, SERVICES, COMMUNES, communesDe } from "@/lib/siteData";
 import { Phone, Mail, MapPin, Clock, Shield, Award, Star, ExternalLink } from "lucide-react";
 import GoogleReviewButton from "@/components/shared/GoogleReviewButton";
 
@@ -103,7 +103,7 @@ export default function Footer() {
         <div>
           <h4 className="font-heading font-bold mb-4">Zones d'Intervention</h4>
           <ul className="space-y-2 text-sm">
-            {COMMUNES.slice(0, 10).map(c => (
+            {communesDe('couvreur').slice(0, 10).map(c => (
               <li key={c.slug}>
                 <Link href={`${silo.basePath}/${c.slug}`} className="text-muted-foreground hover:text-primary transition">{silo.label} {c.name}</Link>
               </li>
