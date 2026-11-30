@@ -136,7 +136,7 @@ export default function ZingueurIndexPage() {
             Sélectionnez votre commune pour accéder à la page dédiée : spécificités locales, matériaux adaptés à votre secteur et exemples de réalisations de zinguerie à proximité.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-            {communesDe('zingueur').map(c => (
+            {communesDe('zingueur').sort((a, b) => a.name.localeCompare(b.name)).map(c => (
               <Link
                 key={c.slug}
                 href={`/zingueur/${c.slug}`}
