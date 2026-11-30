@@ -1,6 +1,6 @@
 'use client'
 import React from "react";
-import { COMMUNES, COMPANY } from "@/lib/siteData";
+import { COMMUNES, COMPANY, communesDe } from "@/lib/siteData";
 import { COMMUNE_DATA } from "@/lib/communeData";
 import { RENK_METIERS } from "@/lib/renkMetiers";
 import Link from "next/link";
@@ -302,7 +302,7 @@ export default function DemoussagePage() {
               <h3 className="font-heading text-xl font-bold mt-10 mb-4">Communes Voisines</h3>
               <div className="flex flex-wrap gap-2">
                 {commune.nearby.map(n => {
-                  const nearbyCommune = COMMUNES.find(c => c.name === n)
+                  const nearbyCommune = communesDe('demoussage').find(c => c.name === n)
                   return nearbyCommune ? (
                     <Link key={n} href={`/demoussage-toiture/${nearbyCommune.slug}`}
                       className="px-4 py-2 bg-muted/50 rounded-full text-sm hover:bg-primary/10 hover:text-primary transition">
