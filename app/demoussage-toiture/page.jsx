@@ -136,7 +136,7 @@ export default function DemoussageIndexPage() {
             Sélectionnez votre commune pour accéder à la page dédiée : spécificités climatiques locales, tarifs indicatifs et exemples de réalisations de démoussage à proximité.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-            {communesDe('demoussage').map(c => (
+            {communesDe('demoussage').sort((a, b) => a.name.localeCompare(b.name)).map(c => (
               <Link
                 key={c.slug}
                 href={`/demoussage-toiture/${c.slug}`}
