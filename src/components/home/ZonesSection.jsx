@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { COMMUNES } from "@/lib/siteData";
+import { COMMUNES, communesDe } from "@/lib/siteData";
 import SectionHeading from "@/components/shared/SectionHeading";
 import { MapPin } from "lucide-react";
 import { motion } from "framer-motion";
@@ -25,7 +25,7 @@ export default function ZonesSection() {
           viewport={{ once: true }}
           className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3"
         >
-          {COMMUNES.map(c => (
+          {communesDe('couvreur').map(c => (
             <Link
               key={c.slug}
               href={`/couvreur/${c.slug}`}
