@@ -1,5 +1,7 @@
 import DemoussagePage from '@/views/DemoussagePage'
 import { COMMUNES, communesDe } from '@/lib/siteData'
+import RenkPage from '@/components/renk/RenkPage'
+import { renkPage } from '@/lib/renkPages'
 
 // Seules les pages publiées existent (une commune peut n'avoir que certains métiers).
 export const dynamicParams = false
@@ -24,4 +26,13 @@ export async function generateMetadata({ params }) {
   }
 }
 
-export default function DemoussageSlugPage() { return <DemoussagePage /> }
+// Page écrite par Renk dans son gabarit si src/renk/demoussage/<commune>.json existe, sinon gabarit d'origine.
+export default function DemoussageSlugPage({ params }) {
+  const page = renkPage('demoussage', params.slug)
+  const commune = page && COMMUNES.find(c => c.slug === params.slug)
+  if (commune) {
+    const name = commune.name
+    return <RenkPage page={page} commune={commune} chemin="demoussage-toiture" service="Démoussage Toiture" ctaTitle={`Démoussage Toiture à ${name} — Devis Gratuit`} />
+  }
+  return <DemoussagePage />
+}
