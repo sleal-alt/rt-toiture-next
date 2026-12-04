@@ -1,5 +1,7 @@
 import ZingueurPage from '@/views/ZingueurPage'
 import { COMMUNES, communesDe } from '@/lib/siteData'
+import RenkPage from '@/components/renk/RenkPage'
+import { renkPage } from '@/lib/renkPages'
 
 // Seules les pages publiées existent (une commune peut n'avoir que certains métiers).
 export const dynamicParams = false
@@ -24,4 +26,13 @@ export async function generateMetadata({ params }) {
   }
 }
 
-export default function ZingueurSlugPage() { return <ZingueurPage /> }
+// Page écrite par Renk dans son gabarit si src/renk/zingueur/<commune>.json existe, sinon gabarit d'origine.
+export default function ZingueurSlugPage({ params }) {
+  const page = renkPage('zingueur', params.slug)
+  const commune = page && COMMUNES.find(c => c.slug === params.slug)
+  if (commune) {
+    const name = commune.name
+    return <RenkPage page={page} commune={commune} chemin="zingueur" service="Zingueur" ctaTitle={`Zingueur à ${name} — Devis Gratuit`} />
+  }
+  return <ZingueurPage />
+}
