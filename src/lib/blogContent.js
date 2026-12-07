@@ -1413,7 +1413,7 @@ export const BLOG_ARTICLES = [
     relatedSlugs: ["signes-renover-toiture", "infiltration-eau-toit-urgence", "urgence-toiture-tempete"],
     relatedServices: ["couverture-toiture", "zinguerie"],
     relatedCommunes: [
-      { slug: "annecy", name: "Annecy" }, { slug: "thones", name: "Thônes" },
+      { slug: "annecy", name: "Annecy" }, { slug: "veyrier-du-lac", name: "Veyrier-du-Lac" },
       { slug: "megeve", name: "Megève" }, { slug: "sallanches", name: "Sallanches" }, { slug: "la-roche-sur-foron", name: "La Roche-sur-Foron" },
     ]
   },
