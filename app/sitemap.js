@@ -1,5 +1,6 @@
 import { SERVICES, COMMUNES, communesDe } from '@/lib/siteData'
 import { BLOG_ARTICLES } from '@/lib/blogContent'
+import { URGENCE_REPARATION_SLUGS } from '@/lib/urgenceReparationCommunes'
 
 const BASE = 'https://www.rt-toiture74.fr'
 const NOW = new Date().toISOString().split('T')[0]
@@ -75,5 +76,15 @@ export default function sitemap() {
     })),
   ]
 
-  return [...staticPages, ...servicePages, ...communePages, ...zingueurPages, ...demoussagePages, ...blogPages]
+  const urgenceReparationPages = ['urgence-toiture', 'reparation-toiture'].flatMap(silo => [
+    { url: `${BASE}/${silo}`, lastModified: NOW, changeFrequency: 'monthly', priority: 0.90 },
+    ...URGENCE_REPARATION_SLUGS.map(slug => ({
+      url: `${BASE}/${silo}/${slug}`,
+      lastModified: NOW,
+      changeFrequency: 'monthly',
+      priority: HIGH_PRIORITY_COMMUNES.has(slug) ? 0.86 : 0.78,
+    })),
+  ])
+
+  return [...staticPages, ...servicePages, ...communePages, ...zingueurPages, ...demoussagePages, ...urgenceReparationPages, ...blogPages]
 }

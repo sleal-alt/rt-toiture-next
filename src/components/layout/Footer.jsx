@@ -3,6 +3,7 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { COMPANY, SERVICES, COMMUNES, communesDe } from "@/lib/siteData";
+import { URGENCE_REPARATION_SLUGS } from "@/lib/urgenceReparationCommunes";
 import { Phone, Mail, MapPin, Clock, Shield, Award, Star, ExternalLink } from "lucide-react";
 import GoogleReviewButton from "@/components/shared/GoogleReviewButton";
 
@@ -14,6 +15,8 @@ const SILO_CONFIG = {
   "/demoussage-toiture": { basePath: "/demoussage-toiture", label: "Démoussage",  index: "/demoussage-toiture" },
   "/hydrofuge-toiture":  { basePath: "/hydrofuge-toiture",  label: "Hydrofuge",   index: "/services/traitement-hydrofuge-toiture" },
   "/couvreur":           { basePath: "/couvreur",           label: "Couvreur",    index: "/couvreur" },
+  "/urgence-toiture":    { basePath: "/urgence-toiture",    label: "Urgence toiture",    index: "/urgence-toiture",    slugs: URGENCE_REPARATION_SLUGS },
+  "/reparation-toiture": { basePath: "/reparation-toiture", label: "Réparation toiture", index: "/reparation-toiture", slugs: URGENCE_REPARATION_SLUGS },
 };
 
 function getSiloConfig(pathname) {
@@ -96,6 +99,8 @@ export default function Footer() {
                 <Link href={`/services/${s.slug}`} className="text-muted-foreground hover:text-primary transition">{s.shortTitle}</Link>
               </li>
             ))}
+            <li><Link href="/urgence-toiture" className="text-muted-foreground hover:text-primary transition">Urgence toiture</Link></li>
+            <li><Link href="/reparation-toiture" className="text-muted-foreground hover:text-primary transition">Réparation toiture</Link></li>
           </ul>
         </div>
 
@@ -103,7 +108,7 @@ export default function Footer() {
         <div>
           <h4 className="font-heading font-bold mb-4">Zones d'Intervention</h4>
           <ul className="space-y-2 text-sm">
-            {communesDe('couvreur').slice(0, 10).map(c => (
+            {(silo.slugs ? COMMUNES.filter(c => silo.slugs.includes(c.slug)) : communesDe('couvreur')).slice(0, 10).map(c => (
               <li key={c.slug}>
                 <Link href={`${silo.basePath}/${c.slug}`} className="text-muted-foreground hover:text-primary transition">{silo.label} {c.name}</Link>
               </li>

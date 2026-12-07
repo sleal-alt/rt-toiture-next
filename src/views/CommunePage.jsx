@@ -2,6 +2,7 @@
 import React from "react";
 import { COMMUNES, SERVICES, COMPANY, communesDe } from "@/lib/siteData";
 import { COMMUNE_DATA } from "@/lib/communeData";
+import { hasUrgenceReparation } from "@/lib/urgenceReparationCommunes";
 import { RENK_METIERS } from "@/lib/renkMetiers";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -162,6 +163,19 @@ export default function CommunePage() {
                   </Link>
                 ))}
               </div>
+
+              {hasUrgenceReparation(slug) && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+                  <Link href={`/urgence-toiture/${slug}`} className="flex items-center gap-3 p-3 bg-primary/5 border border-primary/20 rounded-xl hover:bg-primary/10 transition">
+                    <ArrowRight className="w-4 h-4 text-primary shrink-0" />
+                    <span className="text-sm font-medium">Urgence toiture à {commune.name}</span>
+                  </Link>
+                  <Link href={`/reparation-toiture/${slug}`} className="flex items-center gap-3 p-3 bg-primary/5 border border-primary/20 rounded-xl hover:bg-primary/10 transition">
+                    <ArrowRight className="w-4 h-4 text-primary shrink-0" />
+                    <span className="text-sm font-medium">Réparation de toiture à {commune.name}</span>
+                  </Link>
+                </div>
+              )}
 
               {/* Trust */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
