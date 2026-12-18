@@ -32,7 +32,7 @@ export default function HydrofugeSlugPage({ params }) {
   const commune = page && COMMUNES.find(c => c.slug === params.slug)
   if (commune) {
     const name = commune.name
-    return <RenkPage page={page} commune={commune} chemin="hydrofuge-toiture" service="Traitement Hydrofuge Toiture" ctaTitle={`Traitement Hydrofuge à ${name} — Devis Gratuit`} />
+    return <RenkPage page={page} commune={commune} chemin="hydrofuge-toiture" service="Traitement Hydrofuge Toiture" ctaTitle={`Traitement Hydrofuge à ${name} : devis gratuit`} />
   }
   return <HydrofugePage />
 }
