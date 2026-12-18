@@ -32,7 +32,7 @@ export default function DemoussageSlugPage({ params }) {
   const commune = page && COMMUNES.find(c => c.slug === params.slug)
   if (commune) {
     const name = commune.name
-    return <RenkPage page={page} commune={commune} chemin="demoussage-toiture" service="Démoussage Toiture" ctaTitle={`Démoussage Toiture à ${name} — Devis Gratuit`} />
+    return <RenkPage page={page} commune={commune} chemin="demoussage-toiture" service="Démoussage Toiture" ctaTitle={`Démoussage Toiture à ${name} : devis gratuit`} />
   }
   return <DemoussagePage />
 }
