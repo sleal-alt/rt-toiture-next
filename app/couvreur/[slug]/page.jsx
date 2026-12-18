@@ -32,7 +32,7 @@ export default function CouvreurPage({ params }) {
   const commune = page && COMMUNES.find(c => c.slug === params.slug)
   if (commune) {
     const name = commune.name
-    return <RenkPage page={page} commune={commune} chemin="couvreur" service="Couvreur" ctaTitle={`Couvreur à ${name} — Devis Gratuit`} />
+    return <RenkPage page={page} commune={commune} chemin="couvreur" service="Couvreur" ctaTitle={`Couvreur à ${name} : devis gratuit`} />
   }
   return <CommunePage />
 }
