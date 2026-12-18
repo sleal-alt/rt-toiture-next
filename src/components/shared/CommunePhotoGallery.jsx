@@ -168,7 +168,7 @@ const COMMUNE_PHOTOS = {
 const DEFAULT_PHOTOS = [
   { url: SI["couverture-toiture"][0].url, alt: "Remplacement couverture toiture Haute-Savoie", label: "Remplacement couverture" },
   { url: SI["demoussage-nettoyage-toiture"][0].url, alt: "Démoussage toiture Haute-Savoie", label: "Démoussage toiture" },
-  { url: IMAGES.hero, alt: "Urgence toiture bâchage Haute-Savoie", label: "Urgence toiture — bâchage" },
+  { url: IMAGES.hero, alt: "Urgence toiture bâchage Haute-Savoie", label: "Urgence toiture : bâchage" },
   { url: SI["etancheite-toit-terrasse-epdm"][0].url, alt: "Étanchéité toit terrasse EPDM Haute-Savoie", label: "Étanchéité toit terrasse" },
 ];
 

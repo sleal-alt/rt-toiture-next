@@ -268,7 +268,7 @@ const PHOTOS = [
     url: "/images/urgence-toiture-bachage-avant-apres.jpg",
     alt: "Urgence toiture bâchage avant-après intervention — RT Toiture 74 Haute-Savoie",
     title: "Bâchage urgence toiture Haute-Savoie — avant et après intervention RT Toiture 74",
-    caption: "Urgence toiture — bâchage protecteur posé sous 48h",
+    caption: "Urgence toiture : bâchage protecteur posé sous 48h",
     category: "Urgence",
     label: "AVANT/APRÈS",
   },
