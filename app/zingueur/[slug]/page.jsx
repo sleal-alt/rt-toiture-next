@@ -32,7 +32,7 @@ export default function ZingueurSlugPage({ params }) {
   const commune = page && COMMUNES.find(c => c.slug === params.slug)
   if (commune) {
     const name = commune.name
-    return <RenkPage page={page} commune={commune} chemin="zingueur" service="Zingueur" ctaTitle={`Zingueur à ${name} — Devis Gratuit`} />
+    return <RenkPage page={page} commune={commune} chemin="zingueur" service="Zingueur" ctaTitle={`Zingueur à ${name} : devis gratuit`} />
   }
   return <ZingueurPage />
 }
