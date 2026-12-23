@@ -26,7 +26,12 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={homeSchema} />
-      <Home />
+      <>
+        <Home />
+        <p className="text-center text-xs text-muted-foreground py-2">
+          Référencement du site : <a href="https://renkseo.fr" target="_blank" rel="noopener">Renk</a>
+        </p>
+      </>
     </>
   )
 }
