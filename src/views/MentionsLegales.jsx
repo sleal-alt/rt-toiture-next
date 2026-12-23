@@ -29,9 +29,6 @@ export default function MentionsLegales() {
             Vercel Inc.<br />
             340 S Lemon Ave #4133<br />
             Walnut, CA 91789, États-Unis
-        </p>
-        <p className="text-muted-foreground text-xs mt-3">
-          Référencement du site : <a href="https://renkseo.fr" target="_blank" rel="noopener">Renk</a>
           </p>
 
           <h2 className="font-heading text-xl font-bold mt-8 mb-3">Propriété intellectuelle</h2>
