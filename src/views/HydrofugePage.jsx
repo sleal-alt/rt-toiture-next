@@ -1,8 +1,7 @@
 'use client'
 import React from "react";
 import { COMMUNES, COMPANY, communesDe } from "@/lib/siteData";
-import { COMMUNE_DATA } from "@/lib/communeData";
-import { RENK_METIERS } from "@/lib/renkMetiers";
+import { HYDROFUGE_LOCAL } from "@/lib/hydrofugeLocal";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
@@ -22,16 +21,6 @@ const HYDROFUGE_PRESTATIONS = [
   "Hydrofuge sur tuiles, ardoises, béton",
   "Diagnostic humidité avant traitement",
   "Rapport d'intervention et attestation garantie",
-  "Prise en charge MaPrimeRénov' (RGE)",
-]
-
-const SIGNES_ALERTE = [
-  "Tuiles poreuses qui absorbent l'eau de pluie",
-  "Mousses et lichens qui repoussent rapidement",
-  "Humidité persistante dans les combles",
-  "Infiltrations après fortes pluies",
-  "Tuiles qui s'effritent ou noircissent",
-  "Traces blanches (efflorescences) sur les tuiles",
 ]
 
 const PHOTOS_HYDROFUGE = [
@@ -62,58 +51,9 @@ const LABEL_COLORS = {
 const BASE = "https://www.rt-toiture74.fr"
 
 function getHydrofugeContent(commune) {
-  const name = commune.name
-  const code = commune.code
-  const nearby = commune.nearby
-  // Textes propres au métier écrits par Renk (src/lib/renkMetiers.js), sinon les textes de la commune.
-  const data = { ...(COMMUNE_DATA[commune.slug] || {}), ...((RENK_METIERS[commune.slug] || {}).hydrofuge || {}) }
-
-  const geo = data.geo || `${name} est une commune de Haute-Savoie (${code}) desservie par RT Toiture 74.`
-  const climat = data.climat || `Le climat de ${name} est typique de la Haute-Savoie : précipitations importantes, cycles gel-dégel et hygrométrie élevée qui dégradent rapidement les tuiles non protégées.`
-  const bati = data.bati || `Le parc immobilier de ${name} comprend principalement des maisons individuelles avec toitures en tuiles mécaniques ou canal, particulièrement sensibles à l'humidité et à la porosité.`
-
-  const faqs = [
-    {
-      question: `Quel est le prix d'un traitement hydrofuge à ${name} ?`,
-      answer: `Le tarif d'un traitement hydrofuge à ${name} dépend de la surface, de la pente et du type de produit. Comptez en moyenne entre 8 et 20 €/m² pour un hydrofuge siloxane incolore garanti 10 ans, et entre 15 et 35 €/m² pour un hydrofuge teinté. RT Toiture 74 établit un devis gratuit après visite — appelez le ${COMPANY.phone}.`,
-    },
-    {
-      question: `Combien de temps dure un traitement hydrofuge à ${name} ?`,
-      answer: `Un hydrofuge siloxane professionnel appliqué par RT Toiture 74 à ${name} est garanti 10 ans. La durée réelle peut atteindre 12 à 15 ans selon l'exposition et l'état de départ des tuiles. Les produits grande surface durent 2 à 3 ans maximum — c'est la différence avec un traitement professionnel certifié.`,
-    },
-    {
-      question: `Faut-il démoussager avant d'appliquer un hydrofuge à ${name} ?`,
-      answer: `Oui, c'est indispensable. Appliquer un hydrofuge sur une toiture encore souillée de mousses ou lichens piège l'humidité sous le film protecteur et accélère la dégradation. À ${name}, RT Toiture 74 réalise systématiquement un nettoyage basse pression + traitement fongicide avant toute hydrofugation. On peut tout faire en une seule intervention.`,
-    },
-    {
-      question: `Le traitement hydrofuge change-t-il l'aspect de ma toiture à ${name} ?`,
-      answer: `L'hydrofuge incolore ne modifie pas l'aspect de vos tuiles — il pénètre sans laisser de film visible. L'hydrofuge teinté permet en revanche de redonner de la couleur à des tuiles délavées ou décolorées. À ${name}, nous proposons les deux options avec un échantillon avant intervention.`,
-    },
-    {
-      question: `Intervenez-vous pour l'hydrofugation dans toute la Haute-Savoie ?`,
-      answer: `Oui, RT Toiture 74 intervient pour le traitement hydrofuge sur 28 communes de Haute-Savoie : Annecy, Annemasse, Bonneville, Cluses, Sallanches, Megève, et toutes les communes du bassin genevois et des rives du lac Léman. Appelez le ${COMPANY.phone} pour un devis gratuit.`,
-    },
-  ]
-
-  return {
-    h1: `Traitement Hydrofuge Toiture à ${name} (${code}) — Protection 10 ans Garanti`,
-    intro: `Vous cherchez un spécialiste du traitement hydrofuge à ${name} ? ${geo} RT Toiture 74 intervient à ${name} pour imperméabiliser votre toiture avec un hydrofuge siloxane professionnel, garanti 10 ans. Protection durable contre les infiltrations, les mousses et les dégradations liées au gel.`,
-    sections: [
-      {
-        h2: `Pourquoi traiter sa toiture avec un hydrofuge à ${name} ?`,
-        text: `${climat}\n\n${bati}\n\nSans protection, les tuiles absorbent l'eau de pluie, ce qui entraîne des cycles humidification-gel destructeurs. En hiver, l'eau infiltrée dans les pores gèle, dilate les matériaux et crée des microfissures. En quelques saisons, des tuiles saines deviennent friables. À ${name}, les conditions climatiques — altitude, précipitations abondantes, enneigement — rendent le traitement hydrofuge indispensable pour tout bâtiment exposé.`,
-      },
-      {
-        h2: `Notre méthode de traitement hydrofuge à ${name}`,
-        text: `RT Toiture 74 utilise exclusivement des hydrofuges siloxane professionnels, penetrants, micro-poreux et respirants — contrairement aux produits filmogènes qui piègent l'humidité résiduelle. Le traitement est appliqué en deux passes croisées pour une pénétration optimale dans tous les pores.\n\nAvant toute hydrofugation à ${name}, nous réalisons un diagnostic complet : test d'absorption d'eau, contrôle de l'état des tuiles, identification des zones fragiles. Si la toiture présente des mousses ou lichens, nous réalisons d'abord un démoussage complet. Tout peut être fait en une seule intervention.`,
-      },
-      {
-        h2: `Nos réalisations à ${name} et communes voisines`,
-        text: `Nous intervenons régulièrement à ${name} et dans les communes de ${nearby.slice(0, 3).join(", ")} pour des traitements hydrofuges sur maisons individuelles, chalets et immeubles. Chaque chantier est documenté par photos avant et après, avec remise d'une attestation de garantie 10 ans.`,
-      },
-    ],
-    faqs,
-  }
+  const { name, code } = commune
+  const local = HYDROFUGE_LOCAL[commune.slug] || { intro: "", sections: [], faqs: [], sources: [] }
+  return { h1: `Traitement hydrofuge de toiture à ${name} (${code})`, ...local }
 }
 
 export default function HydrofugePage() {
@@ -140,7 +80,7 @@ export default function HydrofugePage() {
     '@context': 'https://schema.org',
     '@type': 'HomeAndConstructionBusiness',
     name: COMPANY.name,
-    description: `Traitement hydrofuge toiture à ${commune.name} (${commune.code}) — hydrofuge siloxane garanti 10 ans. Artisan RGE certifié RT Toiture 74.`,
+    description: `Traitement hydrofuge toiture à ${commune.name} (${commune.code}) — hydrofuge siloxane garanti 10 ans. RT Toiture 74.`,
     url: `${BASE}/hydrofuge-toiture/${slug}`,
     telephone: COMPANY.phone,
     address: {
@@ -222,68 +162,14 @@ export default function HydrofugePage() {
                 </div>
               ))}
 
-              {/* Signes d'alerte */}
-              <div className="p-5 bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 rounded-2xl mb-8">
-                <h3 className="font-heading text-lg font-bold mb-3 flex items-center gap-2">
-                  <AlertTriangle className="w-5 h-5 text-blue-500" />
-                  Signes que votre toiture à {commune.name} a besoin d'un hydrofuge
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {SIGNES_ALERTE.map(s => (
-                    <div key={s} className="flex items-start gap-2 text-sm">
-                      <Check className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
-                      <span className="text-muted-foreground">{s}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Prestations */}
-              <h3 className="font-heading text-xl font-bold mt-8 mb-4">
-                Nos Prestations Hydrofuge à {commune.name}
-              </h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
-                {HYDROFUGE_PRESTATIONS.map(s => (
-                  <div key={s} className="flex items-center gap-3 p-3 bg-muted/50 rounded-xl">
-                    <Check className="w-4 h-4 text-primary shrink-0" />
-                    <span className="text-sm font-medium">{s}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Process 4 étapes */}
-              <h3 className="font-heading text-xl font-bold mb-4">Notre protocole en 4 étapes</h3>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-                {[
-                  { n: "01", t: "Diagnostic", d: "Test absorption eau + état tuiles" },
-                  { n: "02", t: "Démoussage", d: "Nettoyage basse pression si besoin" },
-                  { n: "03", t: "Fongicide", d: "Traitement biocide anti-mousses" },
-                  { n: "04", t: "Hydrofuge", d: "2 passes siloxane, garanti 10 ans" },
-                ].map(step => (
-                  <div key={step.n} className="text-center p-3 bg-muted/50 rounded-xl">
-                    <div className="w-10 h-10 rounded-xl bg-primary text-white font-bold text-sm flex items-center justify-center mx-auto mb-2">{step.n}</div>
-                    <p className="font-semibold text-sm mb-1">{step.t}</p>
-                    <p className="text-xs text-muted-foreground">{step.d}</p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Trust badges */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
-                {[
-                  { icon: Shield, label: "Certifié RGE Qualibat", desc: "Accès aides MaPrimeRénov'" },
-                  { icon: Zap, label: "Hydrofuge garanti 10 ans", desc: "Attestation remise à réception" },
-                  { icon: Award, label: "Produits professionnels", desc: "Siloxane pénétrant micro-poreux" },
-                ].map(({ icon: Icon, label, desc }) => (
-                  <div key={label} className="flex items-center gap-3 p-4 bg-muted/50 rounded-xl">
-                    <Icon className="w-8 h-8 text-primary shrink-0" />
-                    <div>
-                      <p className="font-semibold text-sm">{label}</p>
-                      <p className="text-xs text-muted-foreground">{desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              {content.sources.length > 0 && (
+                <p className="text-sm text-muted-foreground">
+                  Climat : fiches Météo-France 1991-2020,{" "}
+                  {content.sources.map((s, i) => (
+                    <span key={s.url}>{i > 0 ? " et " : ""}<a href={s.url} target="_blank" rel="noopener" className="text-primary hover:underline">{s.nom} (PDF)</a></span>
+                  ))}.
+                </p>
+              )}
 
               {/* Maillage interne */}
               <div className="mt-10 p-5 bg-primary/5 border border-primary/20 rounded-2xl space-y-2">
@@ -335,10 +221,10 @@ export default function HydrofugePage() {
       <section className="py-12 bg-muted/30">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-heading text-xl md:text-2xl font-bold mb-2 text-center">
-            Nos réalisations hydrofuge à {commune.name} et en Haute-Savoie
+            Nos traitements hydrofuges en photos
           </h2>
           <p className="text-center text-sm text-muted-foreground mb-6">
-            Photos de chantiers réels — avant et après traitement hydrofuge
+            Photos et vidéos de chantiers en Haute-Savoie, avant et après traitement
           </p>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-8">
             {PHOTOS_HYDROFUGE.map((photo, i) => (
