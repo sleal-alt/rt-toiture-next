@@ -13,7 +13,7 @@ const GOOGLE_BUSINESS_URL = "https://share.google/9bjVg8JW1pUi7lBct";
 const SILO_CONFIG = {
   "/zingueur":           { basePath: "/zingueur",          label: "Zingueur",    index: "/zingueur" },
   "/demoussage-toiture": { basePath: "/demoussage-toiture", label: "Démoussage",  index: "/demoussage-toiture" },
-  "/hydrofuge-toiture":  { basePath: "/hydrofuge-toiture",  label: "Hydrofuge",   index: "/services/traitement-hydrofuge-toiture" },
+  "/hydrofuge-toiture":  { basePath: "/hydrofuge-toiture",  label: "Hydrofuge", metier: "hydrofuge",   index: "/services/traitement-hydrofuge-toiture" },
   "/couvreur":           { basePath: "/couvreur",           label: "Couvreur",    index: "/couvreur" },
   "/urgence-toiture":    { basePath: "/urgence-toiture",    label: "Urgence toiture",    index: "/urgence-toiture",    slugs: URGENCE_REPARATION_SLUGS },
   "/reparation-toiture": { basePath: "/reparation-toiture", label: "Réparation toiture", index: "/reparation-toiture", slugs: URGENCE_REPARATION_SLUGS },
@@ -108,7 +108,7 @@ export default function Footer() {
         <div>
           <h4 className="font-heading font-bold mb-4">Zones d'Intervention</h4>
           <ul className="space-y-2 text-sm">
-            {(silo.slugs ? COMMUNES.filter(c => silo.slugs.includes(c.slug)) : communesDe('couvreur')).slice(0, 10).map(c => (
+            {(silo.slugs ? COMMUNES.filter(c => silo.slugs.includes(c.slug)) : communesDe(silo.metier || 'couvreur')).slice(0, 10).map(c => (
               <li key={c.slug}>
                 <Link href={`${silo.basePath}/${c.slug}`} className="text-muted-foreground hover:text-primary transition">{silo.label} {c.name}</Link>
               </li>
