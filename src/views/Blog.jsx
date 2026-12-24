@@ -231,6 +231,25 @@ export default function Blog() {
         </div>
       </section>
 
+      {/* Tous les guides en liens simples : visibles par Google et par les visiteurs sans clic (Renk, 24/12/2026) */}
+      <section className="py-12 lg:py-16 border-t border-border/50">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="font-heading text-2xl font-bold mb-8">Tous nos guides</h2>
+          {[...new Set((BLOG_ARTICLES || []).map(a => a.category))].map(categorie => (
+            <div key={categorie} className="mb-10 last:mb-0">
+              <h3 className="font-heading font-bold text-base mb-4">{categorie}</h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3">
+                {BLOG_ARTICLES.filter(a => a.category === categorie).map(a => (
+                  <li key={a.slug}>
+                    <Link href={`/blog/${a.slug}`} prefetch={false} className="text-sm leading-snug hover:text-primary transition-colors">{a.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <GoogleReviews />
       <CTABand title="Une question sur votre toiture ?" subtitle="Nos experts sont disponibles pour vous conseiller gratuitement." />
     </>
