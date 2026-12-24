@@ -6,6 +6,13 @@ const BASE_URL = 'https://www.rt-toiture74.fr'
 
 export const metadata = {
   metadataBase: new URL(BASE_URL),
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+      { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
+  },
   title: {
     default: 'Couvreur Haute-Savoie 74 — RT Toiture | Devis Gratuit Sous 24h',
     template: '%s | RT Toiture 74',
