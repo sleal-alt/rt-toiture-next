@@ -213,7 +213,7 @@ export default function BlogArticle() {
     headline: article.title,
     description: article.metaDescription,
     datePublished: article.date,
-    dateModified: article.date,
+    dateModified: article.maj || article.date,
     wordCount: article.wordCount || 1400,
     inLanguage: "fr-FR",
     author: { "@type": "Organization", name: "RT Toiture 74", url: "https://www.rt-toiture74.fr" },
@@ -258,7 +258,7 @@ export default function BlogArticle() {
             </span>
             <h1 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight mb-5">{article.title}</h1>
             <div className="flex flex-wrap items-center gap-4 text-white/60 text-sm">
-              <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4" />{new Date(article.date).toLocaleDateString("fr-FR", { year: "numeric", month: "long", day: "numeric" })}</span>
+              <span className="flex items-center gap-1.5"><Calendar className="w-4 h-4" />{article.maj ? "Mis à jour le " : ""}{new Date(article.maj || article.date).toLocaleDateString("fr-FR", { year: "numeric", month: "long", day: "numeric" })}</span>
               <span className="flex items-center gap-1.5"><Clock className="w-4 h-4" />{article.readTime} min de lecture</span>
               <span className="text-white/40">RT Toiture 74 — Artisan RGE Haute-Savoie</span>
             </div>

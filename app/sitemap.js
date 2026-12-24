@@ -70,7 +70,7 @@ export default function sitemap() {
 
   const blogPages = BLOG_ARTICLES.map(a => ({
     url: `${BASE}/blog/${a.slug}`,
-    lastModified: a.date,
+    lastModified: a.maj || a.date,
     changeFrequency: 'monthly',
     priority: HIGH_INTENT_SLUGS.has(a.slug) ? 0.85 : 0.72,
   }))
@@ -84,6 +84,14 @@ export default function sitemap() {
     })),
   ]
 
+  // Pages hydrofuge réécrites une par une (Renk, 24/12/2026)
+  const hydrofugePages = communesDe('hydrofuge').map(c => ({
+    url: `${BASE}/hydrofuge-toiture/${c.slug}`,
+    lastModified: '2026-12-24',
+    changeFrequency: 'monthly',
+    priority: 0.78,
+  }))
+
   const urgenceReparationPages = ['urgence-toiture', 'reparation-toiture'].flatMap(silo => [
     { url: `${BASE}/${silo}`, changeFrequency: 'monthly', priority: 0.90 },
     ...URGENCE_REPARATION_SLUGS.map(slug => ({
@@ -93,5 +101,5 @@ export default function sitemap() {
     })),
   ])
 
-  return [...staticPages, ...servicePages, ...communePages, ...zingueurPages, ...demoussagePages, ...urgenceReparationPages, ...blogPages]
+  return [...staticPages, ...servicePages, ...communePages, ...zingueurPages, ...demoussagePages, ...hydrofugePages, ...urgenceReparationPages, ...blogPages]
 }

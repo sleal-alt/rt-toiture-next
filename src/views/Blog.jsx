@@ -141,8 +141,12 @@ export default function Blog() {
     return map;
   }, []);
 
-  const totalArticles = BLOG_THEMES.reduce((acc, t) => acc + t.subthemes.reduce((a, s) => a + s.articles.length, 0), 0);
-  const currentTheme = BLOG_THEMES.find(t => t.id === activeTheme);
+  // Seuls les articles publiés comptent (Renk, 24/12/2026) : ni « Bientôt », ni nombre gonflé.
+  const themes = useMemo(() => BLOG_THEMES
+    .map(t => ({ ...t, subthemes: t.subthemes.map(s => ({ ...s, articles: s.articles.filter(a => articleMap[a.slug]) })).filter(s => s.articles.length > 0) }))
+    .filter(t => t.subthemes.length > 0), [articleMap]);
+  const totalArticles = (BLOG_ARTICLES || []).length;
+  const currentTheme = themes.find(t => t.id === activeTheme);
 
   const breadcrumbItems = currentTheme
     ? [{ label: "Blog", href: "/blog" }, { label: currentTheme.label }]
@@ -161,7 +165,7 @@ export default function Blog() {
             Guides et conseils d'experts pour entretenir, rénover et protéger votre toiture en Haute-Savoie.
           </p>
           <span className="inline-block bg-white/10 text-white/80 text-sm px-4 py-1.5 rounded-full border border-white/20">
-            {totalArticles} articles · {BLOG_THEMES.length} thèmes
+            {totalArticles} articles · {themes.length} thèmes
           </span>
         </div>
       </section>
@@ -206,7 +210,7 @@ export default function Blog() {
             <>
               <p className="text-muted-foreground text-sm mb-8 text-center">Choisissez un thème pour explorer tous les articles</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {BLOG_THEMES.map(theme => (
+                {themes.map(theme => (
                   <ThemeCard key={theme.id} theme={theme} onClick={() => setActiveTheme(theme.id)} />
                 ))}
               </div>
