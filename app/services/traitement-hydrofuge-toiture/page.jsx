@@ -21,7 +21,6 @@ const PRESTATIONS = [
   'Application sur tuiles, ardoises, béton',
   'Diagnostic humidité et test absorption',
   'Attestation de garantie 10 ans remise',
-  "Accès aides MaPrimeRénov' (RGE)",
   "Rapport d'intervention avec photos",
 ]
 
@@ -92,13 +91,13 @@ export default function TraitementHydrofugePage() {
         <div className="max-w-4xl mx-auto px-6 text-center">
           <div className="flex items-center gap-2 justify-center mb-4">
             <MapPin className="w-5 h-5 text-secondary" />
-            <span className="text-secondary font-semibold">Haute-Savoie (74) — 28 communes</span>
+            <span className="text-secondary font-semibold">Haute-Savoie (74)</span>
           </div>
           <h1 className="font-heading text-3xl md:text-5xl font-bold text-white mb-4">
             Traitement Hydrofuge Toiture Haute-Savoie — Protection 10 ans Garanti
           </h1>
           <p className="text-white/70 text-lg max-w-2xl mx-auto">
-            RT Toiture 74 imperméabilise votre toiture avec un hydrofuge siloxane professionnel garanti 10 ans. Artisan RGE certifié — accès MaPrimeRénov'. Devis gratuit sous 24h.
+            RT Toiture 74 imperméabilise votre toiture avec un hydrofuge siloxane professionnel garanti 10 ans. Devis gratuit sous 24h.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
             <a href={COMPANY.phoneTel}>
@@ -321,11 +320,11 @@ export default function TraitementHydrofugePage() {
         </div>
       </section>
 
-      {/* Grille 28 communes */}
+      {/* Communes avec une page détaillée */}
       <section className="py-14 lg:py-20">
         <div className="max-w-7xl mx-auto px-6">
           <h2 className="font-heading text-2xl font-bold mb-3 text-center">
-            Traitement hydrofuge disponible sur {communesDe('hydrofuge').length} communes de Haute-Savoie
+            Nous intervenons dans toute la Haute-Savoie. Conseils détaillés pour ces communes :
           </h2>
           <p className="text-center text-muted-foreground mb-10 max-w-2xl mx-auto">
             Sélectionnez votre commune pour accéder à la page dédiée : tarifs indicatifs, spécificités locales et exemples de réalisations hydrofuge à proximité.
