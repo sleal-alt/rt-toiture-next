@@ -1,9 +1,17 @@
 import { SERVICES, COMMUNES, communesDe } from '@/lib/siteData'
 import { BLOG_ARTICLES } from '@/lib/blogContent'
 import { URGENCE_REPARATION_SLUGS } from '@/lib/urgenceReparationCommunes'
+import { renkPage } from '@/lib/renkPages'
+import RENK_DATES from '@/renk/dates.json'
 
 const BASE = 'https://www.rt-toiture74.fr'
-const NOW = new Date().toISOString().split('T')[0]
+// Vraie date de mise à jour (Renk, 24/12/2026) : celle de la page quand elle est connue, sinon aucune. Une date du jour
+// posée partout à chaque mise en ligne est ignorée par Google.
+const maj = (metier, slug) => {
+  const page = renkPage(metier, slug)
+  const date = (page && page.maj) || RENK_DATES[metier + '/' + slug]
+  return date ? { lastModified: date } : {}
+}
 
 // Articles à haute intention commerciale — priorité maximale dans le blog
 const HIGH_INTENT_SLUGS = new Set([
@@ -25,36 +33,36 @@ const HIGH_PRIORITY_COMMUNES = new Set([
 
 export default function sitemap() {
   const staticPages = [
-    { url: BASE,                          lastModified: NOW, changeFrequency: 'weekly',  priority: 1.0 },
-    { url: `${BASE}/services`,            lastModified: NOW, changeFrequency: 'weekly',  priority: 0.95 },
-    { url: `${BASE}/couvreur`,            lastModified: NOW, changeFrequency: 'weekly',  priority: 0.90 },
-    { url: `${BASE}/demoussage-toiture`, lastModified: NOW, changeFrequency: 'weekly',  priority: 0.92 },
-    { url: `${BASE}/devis`,               lastModified: NOW, changeFrequency: 'monthly', priority: 0.95 },
-    { url: `${BASE}/contact`,             lastModified: NOW, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${BASE}/realisations`,        lastModified: NOW, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${BASE}/avis`,                lastModified: NOW, changeFrequency: 'monthly', priority: 0.75 },
-    { url: `${BASE}/a-propos`,            lastModified: NOW, changeFrequency: 'monthly', priority: 0.65 },
+    { url: BASE,                          changeFrequency: 'weekly',  priority: 1.0 },
+    { url: `${BASE}/services`,            changeFrequency: 'weekly',  priority: 0.95 },
+    { url: `${BASE}/couvreur`,            changeFrequency: 'weekly',  priority: 0.90 },
+    { url: `${BASE}/demoussage-toiture`, changeFrequency: 'weekly',  priority: 0.92 },
+    { url: `${BASE}/devis`,               changeFrequency: 'monthly', priority: 0.95 },
+    { url: `${BASE}/contact`,             changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${BASE}/realisations`,        changeFrequency: 'monthly', priority: 0.85 },
+    { url: `${BASE}/avis`,                changeFrequency: 'monthly', priority: 0.75 },
+    { url: `${BASE}/a-propos`,            changeFrequency: 'monthly', priority: 0.65 },
+    { url: `${BASE}/blog`, changeFrequency: 'weekly', priority: 0.80 },
   ]
 
   const servicePages = SERVICES.map(s => ({
     url: `${BASE}/services/${s.slug}`,
-    lastModified: NOW,
     changeFrequency: 'monthly',
     priority: 0.92,
   }))
 
   const communePages = communesDe('couvreur').map(c => ({
     url: `${BASE}/couvreur/${c.slug}`,
-    lastModified: NOW,
+    ...maj('couvreur', c.slug),
     changeFrequency: 'monthly',
     priority: HIGH_PRIORITY_COMMUNES.has(c.slug) ? 0.88 : 0.80,
   }))
 
   const zingueurPages = [
-    { url: `${BASE}/zingueur`, lastModified: NOW, changeFrequency: 'monthly', priority: 0.90 },
+    { url: `${BASE}/zingueur`, changeFrequency: 'monthly', priority: 0.90 },
     ...communesDe('zingueur').map(c => ({
       url: `${BASE}/zingueur/${c.slug}`,
-      lastModified: NOW,
+      ...maj('zingueur', c.slug),
       changeFrequency: 'monthly',
       priority: HIGH_PRIORITY_COMMUNES.has(c.slug) ? 0.86 : 0.78,
     })),
@@ -70,17 +78,16 @@ export default function sitemap() {
   const demoussagePages = [
     ...communesDe('demoussage').map(c => ({
       url: `${BASE}/demoussage-toiture/${c.slug}`,
-      lastModified: NOW,
+      ...maj('demoussage', c.slug),
       changeFrequency: 'monthly',
       priority: HIGH_PRIORITY_COMMUNES.has(c.slug) ? 0.90 : 0.82,
     })),
   ]
 
   const urgenceReparationPages = ['urgence-toiture', 'reparation-toiture'].flatMap(silo => [
-    { url: `${BASE}/${silo}`, lastModified: NOW, changeFrequency: 'monthly', priority: 0.90 },
+    { url: `${BASE}/${silo}`, changeFrequency: 'monthly', priority: 0.90 },
     ...URGENCE_REPARATION_SLUGS.map(slug => ({
       url: `${BASE}/${silo}/${slug}`,
-      lastModified: NOW,
       changeFrequency: 'monthly',
       priority: HIGH_PRIORITY_COMMUNES.has(slug) ? 0.86 : 0.78,
     })),
