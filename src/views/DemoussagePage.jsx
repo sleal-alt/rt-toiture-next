@@ -270,7 +270,7 @@ export default function DemoussagePage() {
               {/* Trust badges */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
                 {[
-                  { icon: Shield, label: "Certifié RGE Qualibat", desc: "Accès aides MaPrimeRénov'" },
+                  { icon: Shield, label: "Certifié RGE Qualibat", desc: "Couvreur basé à Poisy" },
                   { icon: Clock, label: "Intervention rapide", desc: "Urgences sous 48h" },
                   { icon: Award, label: "Hydrofuge garanti 10 ans", desc: "Attestation remise à réception" },
                 ].map(({ icon: Icon, label, desc }) => (
