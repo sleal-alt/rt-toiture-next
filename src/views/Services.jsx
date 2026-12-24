@@ -50,13 +50,13 @@ export default function Services() {
             <div>
               <h2 className="font-heading text-xl font-bold mb-4">RT Toiture 74 — Artisan local certifié RGE</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Artisan couvreur basé en Haute-Savoie, RT Toiture 74 réalise l'intégralité de ses chantiers en équipe salariée — pas de sous-traitance. Notre certification RGE Qualibat vous ouvre droit aux aides de l'État : MaPrimeRénov', Certificats d'Économie d'Énergie (CEE) et Éco-PTZ pour les travaux d'isolation de toiture.
+                Artisan couvreur basé en Haute-Savoie, RT Toiture 74 réalise l'intégralité de ses chantiers en équipe salariée — pas de sous-traitance. Notre certification RGE Qualibat vous ouvre droit aux Certificats d'Économie d'Énergie (CEE) et à l'Éco-PTZ pour les travaux d'isolation de toiture.
               </p>
               <div className="space-y-3">
                 {[
                   { label: "Diagnostic et devis gratuit", desc: "Inspection sur site, devis remis sous 24h, sans engagement." },
                   { label: "Équipe salariée — pas de sous-traitance", desc: "Qualité constante, responsabilité directe sur chaque chantier." },
-                  { label: "Certification RGE Qualibat", desc: "Accès aux aides MaPrimeRénov', CEE et Éco-PTZ." },
+                  { label: "Certification RGE Qualibat", desc: "Pour les CEE et l'Éco-PTZ." },
                   { label: "Garantie décennale systématique", desc: "Attestation remise avant le démarrage de chaque chantier." },
                 ].map(item => (
                   <div key={item.label} className="p-3 bg-muted/40 rounded-xl">
