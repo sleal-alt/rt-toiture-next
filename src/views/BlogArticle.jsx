@@ -291,7 +291,13 @@ export default function BlogArticle() {
               {article.intro}
             </motion.p>
 
-            {/* Zones ciblées */}
+            {slug === 'subventions-maprimenrenov-toiture' && (
+                <p className="mb-8 rounded-xl border border-border/50 bg-muted/50 p-4 text-sm leading-relaxed">
+                  <strong>À savoir :</strong> RT Toiture 74 ne propose pas de travaux financés par MaPrimeRénov&apos;. Ce guide vous informe sur les règles. Pour un projet avec cette aide, commencez par un conseiller France Rénov&apos;.
+                </p>
+              )}
+
+              {/* Zones ciblées */}
             {article.relatedCommunes?.length > 0 && (
               <div className="mb-8">
                 <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">RT Toiture 74 intervient à :</p>

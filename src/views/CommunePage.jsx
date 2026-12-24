@@ -35,7 +35,7 @@ function getCommuneContent(commune) {
 
   const baseFaqs = [
     { question: `Intervenez-vous en urgence à ${name} ?`, answer: `Oui, nous assurons un service d'intervention 7j/7 à ${name} (${code}) pour les urgences : fuite active, tuiles arrachées par le vent, dégâts de tempête. Appelez le 06 69 43 41 42. Nous pouvons réaliser un bâchage provisoire dans la journée si nécessaire, pour protéger l'intérieur en attendant la réparation définitive.` },
-    { question: `Êtes-vous certifié RGE pour travailler à ${name} ?`, answer: `Oui, RT Toiture 74 est artisan certifié RGE Qualibat, couvert par une assurance décennale et une responsabilité civile professionnelle. Notre certification RGE vous permet de bénéficier des aides de l'État (MaPrimeRénov', CEE, Éco-PTZ) pour vos travaux de rénovation thermique de toiture à ${name}. Attestations remises avant le début du chantier.` },
+    { question: `Êtes-vous certifié RGE pour travailler à ${name} ?`, answer: `Oui, RT Toiture 74 est artisan certifié RGE Qualibat, couvert par une assurance décennale et une responsabilité civile professionnelle. Notre certification RGE est demandée pour les CEE et l'Éco-PTZ pour vos travaux de rénovation thermique de toiture à ${name}. Attestations remises avant le début du chantier.` },
     { question: `Quels sont vos délais d'intervention à ${name} ?`, answer: `Pour un diagnostic et devis à ${name}, nous intervenons sous 48 à 72h. Pour les travaux planifiés, le délai est généralement de 1 à 3 semaines selon la période et la charge de travail. En urgence, nous faisons notre maximum pour intervenir sous 24h. Contactez-nous au 06 69 43 41 42.` },
   ];
 

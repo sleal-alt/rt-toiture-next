@@ -69,7 +69,7 @@ export default function CouvreurIndexPage() {
                 RT Toiture 74 est un artisan couvreur local, certifié RGE Qualibat, qui connaît parfaitement les pathologies spécifiques aux toitures de Haute-Savoie. Nous intervenons sur tous types de couvertures : tuiles mécaniques et canal en terre cuite ou béton, ardoises naturelles et artificielles, bacs acier, toits plats EPDM. Notre équipe salariée réalise l'intégralité des travaux — pas de sous-traitance.
               </p>
               <p className="text-muted-foreground leading-relaxed">
-                Notre certification RGE vous permet d'accéder aux aides de l'État (MaPrimeRénov', CEE, Éco-PTZ) pour vos travaux de rénovation thermique de toiture. Devis gratuit remis sous 24h, garantie décennale systématique.
+                Notre certification RGE vous permet d'accéder aux CEE et à l'Éco-PTZ pour vos travaux de rénovation thermique de toiture. Devis gratuit remis sous 24h, garantie décennale systématique.
               </p>
             </div>
             <div>

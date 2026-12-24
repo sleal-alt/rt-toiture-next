@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { SERVICES, COMMUNES } from "@/lib/siteData";
+import { SERVICES, COMMUNES, communesDe } from "@/lib/siteData";
 import { ArrowRight, MapPin } from "lucide-react";
 
 // Mapping service slug → chemin silo commune
@@ -25,6 +25,9 @@ export default function InternalLinksBlock({ slug, serviceName }) {
   const otherServices = SERVICES.filter(s => s.slug !== slug).slice(0, 6);
   const featuredCommunes = COMMUNES.filter(c => KEY_COMMUNES.includes(c.slug)).slice(0, 8);
   const communePath = SERVICE_TO_COMMUNE_PATH[slug] || "/couvreur";
+  // Une commune sans page hydrofuge mène à sa page démoussage (Renk, 24/12/2026).
+  const avecHydrofuge = communesDe("hydrofuge").map(c => c.slug);
+  const cheminDe = c => `${communePath === "/hydrofuge-toiture" && !avecHydrofuge.includes(c.slug) ? "/demoussage-toiture" : communePath}/${c.slug}`;
 
   return (
     <section className="py-14 bg-muted/40 border-t border-border/50">
@@ -61,7 +64,7 @@ export default function InternalLinksBlock({ slug, serviceName }) {
             Nous intervenons également pour {serviceName.toLowerCase()} à{" "}
             {featuredCommunes.slice(0, 3).map((c, i) => (
               <span key={c.slug}>
-                <Link href={`${communePath}/${c.slug}`} className="text-primary hover:underline font-medium">{c.name}</Link>
+                <Link href={cheminDe(c)} className="text-primary hover:underline font-medium">{c.name}</Link>
                 {i < 2 ? ", " : ""}
               </span>
             ))}{" "}et dans toute la Haute-Savoie.
@@ -70,7 +73,7 @@ export default function InternalLinksBlock({ slug, serviceName }) {
             {featuredCommunes.map(c => (
               <Link
                 key={c.slug}
-                href={`${communePath}/${c.slug}`}
+                href={cheminDe(c)}
                 className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-full bg-card border border-border/50 hover:border-primary/40 hover:text-primary transition"
               >
                 <MapPin className="w-3 h-3" />

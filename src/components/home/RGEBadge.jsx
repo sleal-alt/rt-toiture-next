@@ -1,10 +1,9 @@
 import React from "react";
-import { Shield, Check, TrendingDown, Euro, Leaf } from "lucide-react";
+import { Shield, Check, TrendingDown, Leaf } from "lucide-react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 
 const AIDES = [
-  { icon: Euro, label: "MaPrimeRénov'" },
   { icon: TrendingDown, label: "Éco-PTZ" },
   { icon: Leaf, label: "Certificats CEE" },
   { icon: Check, label: "TVA réduite 5,5%" },
@@ -42,7 +41,7 @@ export default function RGEBadge() {
             </h2>
             <p className="text-white/65 leading-relaxed mb-6 max-w-xl">
               Notre certification RGE (Reconnu Garant de l'Environnement) vous donne accès aux aides 
-              financières de l'État pour vos travaux de toiture. Une économie pouvant atteindre <strong className="text-white">plusieurs milliers d'euros</strong>.
+              financières de l'État pour vos travaux de toiture.
             </p>
             <div className="flex flex-wrap justify-center lg:justify-start gap-3 mb-6">
               {AIDES.map(({ icon: Icon, label }) => (
