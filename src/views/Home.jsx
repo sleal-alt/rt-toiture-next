@@ -40,7 +40,7 @@ const HOME_FAQS = [
   },
   {
     question: "Êtes-vous certifié RGE pour bénéficier des aides de l'État ?",
-    answer: "Oui, nous sommes artisan certifié RGE (Reconnu Garant de l'Environnement). Cette certification vous permet de bénéficier de MaPrimeRénov', l'Éco-PTZ, les CEE et la TVA réduite à 5,5% pour vos travaux de rénovation énergétique de toiture."
+    answer: "Oui, nous sommes artisan certifié RGE (Reconnu Garant de l'Environnement). Cette certification est demandée pour l'Éco-PTZ et les CEE pour vos travaux de rénovation énergétique de toiture."
   },
   {
     question: "Dans quelles communes de Haute-Savoie intervenez-vous ?",
