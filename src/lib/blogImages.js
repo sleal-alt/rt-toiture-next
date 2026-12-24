@@ -147,8 +147,8 @@ export const BLOG_IMAGES = {
   },
   "subventions-maprimenrenov-toiture": {
     src: "/images/maison-apres-face.jpg",
-    alt: "Rénovation toiture financée MaPrimeRénov à Annecy — artisan RGE RT Toiture 74",
-    title: "Subventions MaPrimeRénov toiture à Annecy 74 — accompagnement RT Toiture 74"
+    alt: "Toiture d'une maison après rénovation",
+    title: "MaPrimeRénov' et toiture : le point sur les règles"
   },
   "erreurs-renovation-toiture": {
     src: "/images/avant-demossage-mousses.jpg",
