@@ -28,15 +28,15 @@ export default function APropos() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="rounded-2xl overflow-hidden shadow-xl">
-              <img src={IMAGES.artisan} alt="Timothée Reinhart artisan couvreur Haute-Savoie" className="w-full h-auto" />
+              <img src={IMAGES.artisan} alt="Timothée Reinhardt artisan couvreur Haute-Savoie" className="w-full h-auto" />
             </div>
             <div>
               <span className="inline-block text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4 bg-primary/10 text-primary">Notre Histoire</span>
               <h2 className="font-heading text-3xl md:text-4xl font-bold mb-6">
-                Reinhart Timothée Rénovation Toiture-Couverture
+                Reinhardt Timothée Rénovation Toiture-Couverture
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Passionné par les métiers du bâtiment et profondément attaché à la Haute-Savoie, Timothée Reinhart a fondé son entreprise de couverture avec une vision claire : offrir aux habitants du département 74 un service de toiture irréprochable, alliant expertise technique, réactivité et tarifs justes.
+                Passionné par les métiers du bâtiment et profondément attaché à la Haute-Savoie, Timothée Reinhardt a fondé son entreprise de couverture avec une vision claire : offrir aux habitants du département 74 un service de toiture irréprochable, alliant expertise technique, réactivité et tarifs justes.
               </p>
               <p className="text-muted-foreground leading-relaxed mb-4">
                 Formé aux techniques traditionnelles et modernes de couverture, certifié RGE, Timothée connaît parfaitement les défis que le climat alpin impose aux toitures de la région. Neige abondante, cycles de gel et dégel, vents violents, précipitations importantes : chaque intervention est pensée pour résister aux conditions extrêmes de la montagne.
