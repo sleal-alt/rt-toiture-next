@@ -2,7 +2,7 @@ import ServiceDetail from '@/views/ServiceDetail'
 import { SERVICES, lienService } from '@/lib/siteData'
 
 export async function generateStaticParams() {
-  return SERVICES.filter(s => lienService(s.slug).startsWith('/services/')).map(s => ({ slug: s.slug }))
+  return SERVICES.filter(s => s.slug !== 'traitement-hydrofuge-toiture' && lienService(s.slug).startsWith('/services/')).map(s => ({ slug: s.slug }))
 }
 
 // Pages services qui ont un silo SEO dédié → canonical vers le hub
