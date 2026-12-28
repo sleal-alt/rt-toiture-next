@@ -2870,7 +2870,7 @@ export const BLOG_ARTICLES = [
      },
      {
       "h3": "4. Les Avis Clients Vérifiés",
-      "content": "Google Maps, Trustpilot, Pages Jaunes : cherchez les avis sur plusieurs plateformes. Méfiez-vous des entreprises avec uniquement 5 avis tous 5 étoiles (potentiellement faux). Une bonne entreprise a des dizaines d'avis authentiques avec des commentaires détaillés. RT Toiture 74 affiche 80+ avis Google à 4,9/5 avec des témoignages complets."
+      "content": "Google Maps, Trustpilot, Pages Jaunes : cherchez les avis sur plusieurs plateformes. Méfiez-vous des entreprises avec uniquement 5 avis tous 5 étoiles (potentiellement faux). Une bonne entreprise a des dizaines d'avis authentiques avec des commentaires détaillés. RT Toiture 74 affiche une note Google de 5/5 sur 23 avis."
      },
      {
       "h3": "5. La Visite sur Place Avant Devis",
