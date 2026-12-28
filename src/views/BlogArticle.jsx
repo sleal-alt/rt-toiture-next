@@ -7,7 +7,7 @@ import { Clock, Calendar, Tag, Phone, ArrowRight, ChevronRight, CheckCircle2, Bo
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import FAQSection from "@/components/shared/FAQSection";
 import CTABand from "@/components/shared/CTABand";
-import { COMPANY, SERVICES } from "@/lib/siteData";
+import { COMPANY, SERVICES, lienService } from "@/lib/siteData";
 import { getBlogArticle, getRelatedArticles, BLOG_ARTICLES } from "@/lib/blogContent";
 import { Button } from "@/components/ui/button";
 import JsonLd from "@/components/seo/JsonLd";
@@ -120,7 +120,7 @@ function ArticleSidebar({ article }) {
           <ul className="space-y-2">
             {relatedServices.map(s => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="flex items-center gap-2 text-sm text-foreground hover:text-primary transition font-medium group">
+                <Link href={lienService(s.slug)} className="flex items-center gap-2 text-sm text-foreground hover:text-primary transition font-medium group">
                   <ChevronRight className="w-4 h-4 text-primary group-hover:translate-x-1 transition-transform shrink-0" />
                   {s.shortTitle}
                 </Link>
@@ -373,7 +373,7 @@ export default function BlogArticle() {
                     };
                     return (
                       <li key={serviceSlug}>
-                        <Link href={`/services/${serviceSlug}`} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition group">
+                        <Link href={lienService(serviceSlug)} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition group">
                           <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 transition-transform text-primary" />
                           {labels[serviceSlug]}
                         </Link>
