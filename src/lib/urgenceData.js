@@ -1,5 +1,5 @@
 // Textes propres à chaque commune du silo /urgence-toiture/[slug].
-// Règles : aucun chantier inventé, aucune mention RGE ou aides, pas de promesse 7j/7 (fermé le dimanche).
+// Règles : aucun chantier inventé, aucune mention RGE ou aides, urgences 24h/24 et 7j/7 (confirmé le 28/12/2026).
 export const URGENCE_DATA = {
   'bons-en-chablais': {
     intro: "Une tuile arrachée par la bise, une fuite qui coule dans les combles après un orage : à Bons-en-Chablais, les maisons du plateau sont très exposées au vent. RT Toiture 74 intervient sous 24 h pour sécuriser votre toiture, bâcher et stopper l'infiltration, puis vous propose une réparation durable.",
@@ -21,7 +21,7 @@ export const URGENCE_DATA = {
     acces: "Le tissu pavillonnaire de Douvaine permet en général un accès facile par le jardin. Dans les rues plus étroites du centre ou sur les maisons mitoyennes, nous organisons le stationnement et la protection des abords avant de monter. Nous intervenons sur tuiles canal, tuiles mécaniques et ardoise.",
     apres: "Après la mise hors d'eau, nous vérifions l'ensemble des points faibles : solins, noues, faîtage et zinguerie. Sur les maisons de plus de 30 ans à Douvaine, une reprise des solins de cheminée règle souvent des fuites qui revenaient à chaque grosse pluie.",
     faq: [
-      { q: "Combien de temps pour intervenir à Douvaine ?", a: "Nous intervenons sous 24 h, du lundi au samedi, selon la météo et nos chantiers en cours. Au téléphone, nous vous indiquons un créneau précis et les gestes à faire en attendant." },
+      { q: "Combien de temps pour intervenir à Douvaine ?", a: "Nos urgences sont assurées 24h/24 et 7j/7. Nous intervenons sous 24 h, selon la météo et les urgences en cours. Au téléphone, nous vous indiquons un créneau précis et les gestes à faire en attendant." },
       { q: "Ma toiture en tuiles canal fuit après la grêle, faut-il tout refaire ?", a: "Pas forcément. Le plus souvent, il suffit de remplacer les tuiles cassées et de remettre en place celles qui ont glissé. Nous faisons le diagnostic sur place et vous indiquons si une réparation suffit." },
       { q: "Pouvez-vous m'aider pour l'assurance après un dégât à Douvaine ?", a: "Nous vous remettons des photos de la toiture et un devis détaillé des réparations. Ces documents vous aident à constituer votre déclaration de sinistre auprès de votre assureur." },
     ],
@@ -88,7 +88,7 @@ export const URGENCE_DATA = {
     faq: [
       { q: "Intervenez-vous sur les toitures en ardoise à Veigy-Foncenex ?", a: "Oui. Nous remplaçons les ardoises glissées ou cassées et refixons les ardoises voisines si nécessaire. Nous travaillons avec soin pour préserver l'aspect de votre toiture." },
       { q: "Pourquoi ma toiture fuit-elle toujours au même endroit, près d'une lucarne ?", a: "C'est souvent la noue ou l'abergement de la lucarne qui est en cause : zinc percé, feuilles accumulées ou joint fatigué. Nous localisons précisément le point d'entrée de l'eau avant de réparer." },
-      { q: "Pouvez-vous intervenir rapidement près de la frontière ?", a: "Oui, Veigy-Foncenex fait partie de notre zone d'intervention dans le Bas-Chablais. Nous intervenons sous 24 h, du lundi au samedi." },
+      { q: "Pouvez-vous intervenir rapidement près de la frontière ?", a: "Oui, Veigy-Foncenex fait partie de notre zone d'intervention dans le Bas-Chablais. Nos urgences sont assurées 24h/24 et 7j/7, avec une intervention sous 24 h." },
     ],
   },
 

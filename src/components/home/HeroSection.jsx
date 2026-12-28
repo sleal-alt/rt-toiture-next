@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 
 const TRUST_ITEMS = [
   { icon: Shield,       label: "Certifié RGE",    color: "text-emerald-400" },
-  { icon: Clock,        label: "Urgence 7j/7",    color: "text-secondary" },
+  { icon: Clock,        label: "Urgence 24h/24",    color: "text-secondary" },
   { icon: Star,         label: "4.9/5 · 80+ avis",color: "text-yellow-400" },
   { icon: Award,        label: "Garantie 10 ans", color: "text-blue-400" },
 ];
@@ -57,7 +57,7 @@ export default function HeroSection({ heroImage }) {
             className="flex flex-wrap items-center gap-2 mb-7"
           >
             <span className="flex items-center gap-1.5 bg-primary text-white px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest shadow-lg shadow-primary/40">
-              <Zap className="w-3 h-3" /> Urgence 7j/7
+              <Zap className="w-3 h-3" /> Urgence 24h/24
             </span>
             <span className="flex items-center gap-1.5 bg-white/10 text-emerald-300 px-3.5 py-1.5 rounded-full text-[11px] font-bold border border-emerald-400/40 uppercase tracking-widest backdrop-blur-sm">
               <Shield className="w-3 h-3" /> Certifié RGE

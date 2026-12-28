@@ -191,7 +191,7 @@ export default function ZingueurPage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
                 {[
                   { icon: Shield, label: "Certifié RGE" },
-                  { icon: Clock, label: "Urgence 7j/7" },
+                  { icon: Clock, label: "Urgence 24h/24" },
                   { icon: Award, label: "Garantie décennale" },
                 ].map(({ icon: Icon, label }) => (
                   <div key={label} className="flex items-center gap-3 p-4 bg-muted/50 rounded-xl">

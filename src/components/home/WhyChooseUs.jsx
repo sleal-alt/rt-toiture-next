@@ -5,7 +5,7 @@ import { Shield, Clock, Award, MapPin, ThumbsUp, Hammer } from "lucide-react";
 const REASONS = [
   { icon: Shield, title: "Certifié RGE", desc: "Certification Reconnu Garant de l'Environnement pour vos travaux de rénovation énergétique." },
   { icon: Award, title: "Garantie 10 ans", desc: "Notre traitement hydrofuge est garanti 10 ans pour une protection durable de votre toiture." },
-  { icon: Clock, title: "Intervention Rapide", desc: "Urgence 7j/7 et devis gratuit sous 24h. Nous intervenons rapidement sur toute la Haute-Savoie." },
+  { icon: Clock, title: "Intervention Rapide", desc: "Urgence 24h/24 et devis gratuit sous 24h. Nous intervenons rapidement sur toute la Haute-Savoie." },
   { icon: MapPin, title: "Artisan Local", desc: "Basés à Poisy, nous connaissons parfaitement les contraintes climatiques du département 74." },
   { icon: ThumbsUp, title: "Avis 5 Étoiles", desc: "Nos clients nous recommandent pour notre sérieux, notre ponctualité et la qualité de nos finitions." },
   { icon: Hammer, title: "Expert Montagne", desc: "Techniques et matériaux adaptés aux conditions extrêmes : neige, gel, vent, altitude." },

@@ -44,7 +44,7 @@ export default function Devis() {
                 <a href={COMPANY.phoneTel} className="text-2xl font-bold text-primary-foreground hover:underline">
                   {COMPANY.phone}
                 </a>
-                <p className="text-primary-foreground/70 text-sm mt-2">Lun-Sam : 7h-19h • Urgences 7j/7</p>
+                <p className="text-primary-foreground/70 text-sm mt-2">Lun-Sam : 7h-19h • Urgences 24h/24, 7j/7</p>
               </div>
 
               {/* Benefits */}
@@ -57,7 +57,7 @@ export default function Devis() {
                     "Artisan certifié RGE",
                     "Garantie hydrofuge 10 ans",
                     "Intervention dans tout le 74",
-                    "Urgence 7j/7 disponible",
+                    "Urgence 24h/24, 7j/7",
                     "Assurance décennale",
                     "Tarifs compétitifs",
                   ].map(item => (

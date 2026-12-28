@@ -17,7 +17,7 @@ export default function Contact() {
             Contactez votre Couvreur en Haute-Savoie
           </h1>
           <p className="text-white/70 text-lg">
-            Devis gratuit sous 24h • Intervention rapide • Urgences 7j/7
+            Devis gratuit sous 24h • Intervention rapide • Urgences 24h/24, 7j/7
           </p>
         </div>
       </section>
@@ -34,7 +34,7 @@ export default function Contact() {
                   { icon: MessageCircle, label: "WhatsApp", value: "Envoyer un message", href: COMPANY.whatsapp },
                   { icon: Mail, label: "Email", value: COMPANY.email, href: `mailto:${COMPANY.email}` },
                   { icon: MapPin, label: "Adresse", value: COMPANY.address },
-                  { icon: Clock, label: "Horaires", value: "Lun-Sam : 7h-19h • Urgences 7j/7" },
+                  { icon: Clock, label: "Horaires", value: "Lun-Sam : 7h-19h • Urgences 24h/24, 7j/7" },
                 ].map(({ icon: Icon, label, value, href, accent }) => (
                   <div key={label} className="flex items-start gap-4">
                     <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${accent ? "bg-primary/10" : "bg-muted"}`}>

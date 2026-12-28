@@ -86,7 +86,7 @@ export default function CouvreurIndexPage() {
                 {[
                   { icon: Shield, label: 'Certifié RGE' },
                   { icon: Award, label: 'Garantie 10 ans' },
-                  { icon: Clock, label: 'Urgence 7j/7' },
+                  { icon: Clock, label: 'Urgence 24h/24' },
                 ].map(({ icon: Icon, label }) => (
                   <div key={label} className="flex flex-col items-center gap-2 p-3 bg-primary/5 rounded-xl text-center">
                     <Icon className="w-6 h-6 text-primary" />

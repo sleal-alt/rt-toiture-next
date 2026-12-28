@@ -143,7 +143,7 @@ export default function ReparationIndexPage() {
         <div className="max-w-3xl mx-auto px-6">
           <h2 className="font-heading text-2xl font-bold mb-4">Une fuite en ce moment ?</h2>
           <p className="text-muted-foreground leading-relaxed mb-4">
-            Si l'eau coule déjà, la priorité est de mettre la toiture hors d'eau. Nous intervenons sous 24 h, du lundi au samedi, pour bâcher ou réaliser une réparation provisoire, puis nous préparons la réparation durable.
+            Si l'eau coule déjà, la priorité est de mettre la toiture hors d'eau. Nos urgences sont assurées 24h/24 et 7j/7 : nous intervenons sous 24 h pour bâcher ou réaliser une réparation provisoire, puis nous préparons la réparation durable.
           </p>
           <Link href="/urgence-toiture" className="inline-flex items-center gap-2 text-primary font-medium hover:underline">
             Urgence toiture en Haute-Savoie <ArrowRight className="w-4 h-4" />

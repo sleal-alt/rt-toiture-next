@@ -40,7 +40,7 @@ export default function Navbar() {
             <span>SIRET : {COMPANY.siret}</span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="font-semibold">Urgence 7j/7</span>
+            <span className="font-semibold">Urgence 24h/24, 7j/7</span>
             <a href={COMPANY.phoneTel} className="flex items-center gap-2 font-bold text-secondary hover:underline">
               <Phone className="w-4 h-4" /> {COMPANY.phone}
             </a>

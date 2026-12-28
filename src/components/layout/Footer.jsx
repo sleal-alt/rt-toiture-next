@@ -137,7 +137,7 @@ export default function Footer() {
             </div>
             <div className="flex items-start gap-3 text-muted-foreground">
               <Clock className="w-4 h-4 mt-0.5 shrink-0" />
-              <span>Lun-Sam : 7h-19h • Urgences 7j/7</span>
+              <span>Lun-Sam : 7h-19h • Urgences 24h/24, 7j/7</span>
             </div>
           </div>
         </div>
