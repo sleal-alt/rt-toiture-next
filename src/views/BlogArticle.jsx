@@ -144,7 +144,7 @@ function ArticleSidebar({ article }) {
 
       <div className="bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800 rounded-2xl p-5">
         <p className="font-bold text-emerald-800 dark:text-emerald-300 text-sm mb-3">Garanties RT Toiture 74</p>
-        {["Certifié RGE Qualibat", "Garantie décennale", "Hydrofuge 10 ans", "Devis gratuit 24h", "Urgence 7j/7"].map(item => (
+        {["Certifié RGE Qualibat", "Garantie décennale", "Hydrofuge 10 ans", "Devis gratuit 24h", "Urgence 24h/24"].map(item => (
           <div key={item} className="flex items-center gap-2 text-sm text-emerald-700 dark:text-emerald-400 mb-1.5">
             <CheckCircle2 className="w-4 h-4 shrink-0" /> {item}
           </div>
