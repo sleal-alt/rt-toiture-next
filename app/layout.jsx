@@ -19,7 +19,7 @@ export const metadata = {
   },
   description: 'Artisan couvreur en Haute-Savoie (74) basé à Poisy. Démoussage, traitement hydrofuge garanti 10 ans, couverture, zinguerie, étanchéité EPDM. Certifié RGE. Devis gratuit ☎ 06 69 43 41 42.',
   keywords: ['couvreur haute-savoie', 'couvreur 74', 'démoussage toiture', 'traitement hydrofuge', 'artisan toiture annecy', 'couvreur RGE', 'rénovation toiture haute-savoie'],
-  authors: [{ name: 'Reinhart Timothée Rénovation Toiture-Couverture' }],
+  authors: [{ name: 'Reinhardt Timothée Rénovation Toiture-Couverture' }],
   creator: 'RT Toiture 74',
   publisher: 'RT Toiture 74',
   robots: {
@@ -50,7 +50,7 @@ const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'RoofingContractor',
   '@id': `${BASE_URL}/#organization`,
-  name: 'Reinhart Timothée Rénovation Toiture-Couverture',
+  name: 'Reinhardt Timothée Rénovation Toiture-Couverture',
   alternateName: 'RT Toiture 74',
   url: BASE_URL,
   logo: `${BASE_URL}/images/logo.png`,
@@ -98,7 +98,7 @@ const localBusinessSchema = {
     'https://www.google.com/maps/place/Reinhardt+Timoth%C3%A9e+R%C3%A9novation+Toiture-Couverture/@46.044944,6.4246654,17z/data=!3m1!1e3!4m6!3m5!1s0x2f687d4b5381194f:0x4bda54dbd36ba11f!8m2!3d46.044944!4d6.4246654!16s%2Fg%2F11yx_02np3',
   ],
   taxID: '938 199 213',
-  legalName: 'Reinhart Timothée Rénovation Toiture-Couverture',
+  legalName: 'Reinhardt Timothée Rénovation Toiture-Couverture',
 }
 
 const websiteSchema = {

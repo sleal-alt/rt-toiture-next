@@ -29,7 +29,7 @@ export default function HeroSection({ heroImage }) {
           <source src="/videos/drone-demossage.mp4" type="video/mp4" />
           <img
             src="/images/maison-apres-face.jpg"
-            alt="Couvreur professionnel Haute-Savoie – Reinhart Timothée Rénovation Toiture"
+            alt="Couvreur professionnel Haute-Savoie – Reinhardt Timothée Rénovation Toiture"
             className="w-full h-full object-cover object-center"
           />
         </video>
@@ -74,7 +74,7 @@ export default function HeroSection({ heroImage }) {
           >
             <span className="block text-4xl md:text-5xl lg:text-6xl">Couvreur</span>
             <span className="block text-4xl md:text-5xl lg:text-6xl">Haute-Savoie 74</span>
-            <span className="block text-3xl md:text-4xl lg:text-5xl text-secondary mt-1">Reinhart Timothée</span>
+            <span className="block text-3xl md:text-4xl lg:text-5xl text-secondary mt-1">Reinhardt Timothée</span>
             <span className="block text-2xl md:text-3xl lg:text-4xl text-white/80 font-semibold mt-1.5">Rénovation Toiture</span>
           </motion.h1>
 

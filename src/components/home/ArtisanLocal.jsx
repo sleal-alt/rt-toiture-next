@@ -33,13 +33,13 @@ export default function ArtisanLocal() {
             <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3]">
               <img
                 src={IMAGES.artisan}
-                alt="Reinhart Timothée – Artisan couvreur certifié RGE en Haute-Savoie"
+                alt="Reinhardt Timothée – Artisan couvreur certifié RGE en Haute-Savoie"
                 className="w-full h-full object-cover"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-accent/70 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 right-5">
-                <p className="text-white font-heading font-bold text-lg">Reinhart Timothée</p>
+                <p className="text-white font-heading font-bold text-lg">Reinhardt Timothée</p>
                 <p className="text-white/70 text-sm flex items-center gap-1.5 mt-0.5">
                   <MapPin className="w-3.5 h-3.5" /> Artisan couvreur · Poisy, Haute-Savoie
                 </p>

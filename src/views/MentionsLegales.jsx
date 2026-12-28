@@ -22,7 +22,7 @@ export default function MentionsLegales() {
           </p>
 
           <h2 className="font-heading text-xl font-bold mt-8 mb-3">Directeur de la publication</h2>
-          <p className="text-muted-foreground">Timothée Reinhart</p>
+          <p className="text-muted-foreground">Timothée Reinhardt</p>
 
           <h2 className="font-heading text-xl font-bold mt-8 mb-3">Hébergement</h2>
           <p className="text-muted-foreground">

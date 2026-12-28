@@ -1,5 +1,5 @@
 export const COMPANY = {
-  name: "Reinhart Timothée Rénovation Toiture-Couverture",
+  name: "Reinhardt Timothée Rénovation Toiture-Couverture",
   shortName: "RT Toiture 74",
   phone: "06 69 43 41 42",
   phoneTel: "tel:+33669434142",

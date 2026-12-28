@@ -55,7 +55,7 @@ export default function PolitiqueConfidentialite() {
           <Section title="5. Destinataires des données">
             <p>Vos données personnelles sont destinées exclusivement à :</p>
             <ul className="list-disc pl-6 space-y-1 mt-2">
-              <li>Timothée Reinhart, artisan couvreur, responsable de traitement</li>
+              <li>Timothée Reinhardt, artisan couvreur, responsable de traitement</li>
               <li>Les prestataires techniques nécessaires au fonctionnement du site (hébergement Vercel), soumis à des obligations de confidentialité</li>
             </ul>
             <p className="mt-3">Nous ne vendons, ne louons et ne cédons jamais vos données personnelles à des tiers à des fins commerciales.</p>
