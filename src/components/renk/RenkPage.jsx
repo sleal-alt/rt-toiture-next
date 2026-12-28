@@ -4,6 +4,7 @@ import JsonLd from '@/components/seo/JsonLd'
 import CommunePhotoGallery from '@/components/shared/CommunePhotoGallery'
 import GoogleReviews from '@/components/home/GoogleReviews'
 import CTABand from '@/components/shared/CTABand'
+import { hasUrgenceReparation } from '@/lib/urgenceReparationCommunes'
 
 const BASE = 'https://www.rt-toiture74.fr'
 
@@ -43,6 +44,22 @@ export default function RenkPage({ page, commune, chemin, service, ctaTitle }) {
       <JsonLd data={serviceSchema} />
       {faqSchema && <JsonLd data={faqSchema} />}
       <div dangerouslySetInnerHTML={{ __html: html }} />
+      {chemin === 'couvreur' && hasUrgenceReparation(commune.slug) && (
+        <section className="py-10">
+          <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[
+              { href: `/urgence-toiture/${commune.slug}`, label: `Urgence toiture à ${commune.name}` },
+              { href: `/reparation-toiture/${commune.slug}`, label: `Réparation de toiture à ${commune.name}` },
+            ].map(l => (
+              <Link key={l.href} href={l.href}
+                className="flex items-center gap-3 p-4 bg-primary/5 border border-primary/20 rounded-xl hover:bg-primary/10 transition">
+                <ArrowRight className="w-4 h-4 text-primary shrink-0" />
+                <span className="font-medium">{l.label}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
       <CommunePhotoGallery commune={commune.name} slug={commune.slug} />
       <section className="py-12 bg-muted/30 border-t border-border/50">
         <div className="max-w-7xl mx-auto px-6">
