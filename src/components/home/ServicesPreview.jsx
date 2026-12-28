@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { SERVICES } from "@/lib/siteData";
+import { SERVICES, lienService } from "@/lib/siteData";
 import SectionHeading from "@/components/shared/SectionHeading";
 import { ArrowRight } from "lucide-react";
 import { SERVICE_IMAGES } from "@/lib/images";
@@ -27,7 +27,7 @@ export default function ServicesPreview() {
                 transition={{ delay: i * 0.07 }}
               >
                 <Link
-                  href={`/services/${service.slug}`}
+                  href={lienService(service.slug)}
                   className="group bg-card rounded-2xl overflow-hidden border border-border/50 hover:border-primary/30 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col h-full"
                 >
                   <div className="relative aspect-[16/9] overflow-hidden bg-muted">
