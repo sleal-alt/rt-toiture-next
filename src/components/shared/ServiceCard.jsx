@@ -2,13 +2,14 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SERVICE_IMAGES } from "@/lib/images";
+import { lienService } from "@/lib/siteData";
 
 export default function ServiceCard({ service }) {
   const image = SERVICE_IMAGES[service.slug]?.[0];
 
   return (
     <Link
-      href={`/services/${service.slug}`}
+      href={lienService(service.slug)}
       className="group bg-card rounded-2xl overflow-hidden border border-border/50 hover:border-primary/30 hover:shadow-lg transition-all duration-300"
     >
       <div className="relative aspect-[16/9] overflow-hidden bg-muted">
