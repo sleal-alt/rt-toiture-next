@@ -1,6 +1,6 @@
 'use client'
 import React from "react";
-import { COMMUNES, SERVICES, COMPANY, communesDe } from "@/lib/siteData";
+import { COMMUNES, SERVICES, COMPANY, communesDe, lienService } from "@/lib/siteData";
 import { COMMUNE_DATA } from "@/lib/communeData";
 import { hasUrgenceReparation } from "@/lib/urgenceReparationCommunes";
 import { RENK_METIERS } from "@/lib/renkMetiers";
@@ -157,7 +157,7 @@ export default function CommunePage() {
               <h3 className="font-heading text-xl font-bold mt-8 mb-4">Nos Services à {commune.name}</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
                 {SERVICES.map(s => (
-                  <Link key={s.slug} href={`/services/${s.slug}`} className="flex items-center gap-3 p-3 bg-muted/50 rounded-xl hover:bg-primary/5 transition">
+                  <Link key={s.slug} href={lienService(s.slug)} className="flex items-center gap-3 p-3 bg-muted/50 rounded-xl hover:bg-primary/5 transition">
                     <Check className="w-4 h-4 text-primary shrink-0" />
                     <span className="text-sm font-medium">{s.shortTitle} à {commune.name}</span>
                   </Link>
