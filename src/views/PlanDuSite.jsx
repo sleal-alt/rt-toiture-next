@@ -1,7 +1,7 @@
 'use client'
 import React from "react";
 import Link from "next/link";
-import { SERVICES, COMMUNES, communesDe } from "@/lib/siteData";
+import { SERVICES, COMMUNES, communesDe, lienService } from "@/lib/siteData";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 
 export default function PlanDuSite() {
@@ -38,7 +38,7 @@ export default function PlanDuSite() {
               <h2 className="font-heading font-bold text-xl mb-4">Services</h2>
               <ul className="space-y-2 text-sm">
                 {SERVICES.map(s => (
-                  <li key={s.slug}><Link href={`/services/${s.slug}`} className="text-primary hover:underline">{s.title} Haute-Savoie</Link></li>
+                  <li key={s.slug}><Link href={lienService(s.slug)} className="text-primary hover:underline">{s.title} Haute-Savoie</Link></li>
                 ))}
               </ul>
             </div>

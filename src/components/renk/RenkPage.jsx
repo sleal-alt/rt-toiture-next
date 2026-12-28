@@ -29,6 +29,8 @@ export default function RenkPage({ page, commune, chemin, service, ctaTitle }) {
     provider: { '@id': `${BASE}/#organization` },
     areaServed: { '@type': 'City', name: commune.name, postalCode: commune.code, addressCountry: 'FR' },
   }
+  // Une seule page démoussage (28/12/2026) : les textes déjà écrits citent encore l'ancienne adresse.
+  const html = String(page.html || '').replaceAll('/services/demoussage-nettoyage-toiture', '/demoussage-toiture')
   const faqs = Array.isArray(page.faqs) ? page.faqs.filter(f => f && f.q && f.a) : []
   const faqSchema = faqs.length ? {
     '@context': 'https://schema.org',
@@ -40,7 +42,7 @@ export default function RenkPage({ page, commune, chemin, service, ctaTitle }) {
     <>
       <JsonLd data={serviceSchema} />
       {faqSchema && <JsonLd data={faqSchema} />}
-      <div dangerouslySetInnerHTML={{ __html: page.html }} />
+      <div dangerouslySetInnerHTML={{ __html: html }} />
       <CommunePhotoGallery commune={commune.name} slug={commune.slug} />
       <section className="py-12 bg-muted/30 border-t border-border/50">
         <div className="max-w-7xl mx-auto px-6">

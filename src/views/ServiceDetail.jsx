@@ -1,6 +1,6 @@
 'use client'
 import React, { useState } from "react";
-import { SERVICES, COMPANY } from "@/lib/siteData";
+import { SERVICES, COMPANY, lienService } from "@/lib/siteData";
 import { SERVICE_IMAGES } from "@/lib/images";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -127,8 +127,10 @@ const SERVICE_CONTENT = {
   },
 };
 
-export default function ServiceDetail() {
-  const { slug } = useParams();
+// « service » et « children » : page démoussage unique (/demoussage-toiture), même mise en page que les autres services.
+export default function ServiceDetail({ service: slugFixe, children }) {
+  const params = useParams();
+  const slug = slugFixe || params.slug;
   const service = SERVICES.find(s => s.slug === slug);
   const content = SERVICE_CONTENT[slug];
   const images = SERVICE_IMAGES[slug] || [];
@@ -145,10 +147,10 @@ export default function ServiceDetail() {
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    '@id': `${BASE}/services/${slug}/#service`,
+    '@id': `${BASE}${lienService(slug)}/#service`,
     name: service.title,
     description: service.metaDescription || service.description,
-    url: `${BASE}/services/${slug}`,
+    url: `${BASE}${lienService(slug)}`,
     provider: { '@id': `${BASE}/#organization` },
     areaServed: { '@type': 'AdministrativeArea', name: 'Haute-Savoie' },
     hasOfferCatalog: {
@@ -164,7 +166,7 @@ export default function ServiceDetail() {
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Accueil', item: BASE },
       { '@type': 'ListItem', position: 2, name: 'Services', item: `${BASE}/services` },
-      { '@type': 'ListItem', position: 3, name: service.shortTitle, item: `${BASE}/services/${slug}` },
+      { '@type': 'ListItem', position: 3, name: service.shortTitle, item: `${BASE}${lienService(slug)}` },
     ],
   };
 
@@ -309,6 +311,7 @@ export default function ServiceDetail() {
 
       <ExpertiseBlock slug={slug} serviceName={service.shortTitle} />
       <ProcessBlock slug={slug} />
+      {children}
       <InternalLinksBlock slug={slug} serviceName={service.shortTitle} />
 
       {content.faqs && <FAQSection faqs={content.faqs} title={`FAQ — ${service.shortTitle}`} />}

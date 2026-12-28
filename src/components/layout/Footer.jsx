@@ -2,7 +2,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { COMPANY, SERVICES, COMMUNES, communesDe } from "@/lib/siteData";
+import { COMPANY, SERVICES, COMMUNES, communesDe, lienService } from "@/lib/siteData";
 import { URGENCE_REPARATION_SLUGS } from "@/lib/urgenceReparationCommunes";
 import { Phone, Mail, MapPin, Clock, Shield, Award, Star, ExternalLink } from "lucide-react";
 import GoogleReviewButton from "@/components/shared/GoogleReviewButton";
@@ -96,7 +96,7 @@ export default function Footer() {
           <ul className="space-y-2 text-sm">
             {SERVICES.map(s => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="text-muted-foreground hover:text-primary transition">{s.shortTitle}</Link>
+                <Link href={lienService(s.slug)} className="text-muted-foreground hover:text-primary transition">{s.shortTitle}</Link>
               </li>
             ))}
             <li><Link href="/urgence-toiture" className="text-muted-foreground hover:text-primary transition">Urgence toiture</Link></li>

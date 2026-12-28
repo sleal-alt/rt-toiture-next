@@ -1,14 +1,13 @@
 import ServiceDetail from '@/views/ServiceDetail'
-import { SERVICES } from '@/lib/siteData'
+import { SERVICES, lienService } from '@/lib/siteData'
 
 export async function generateStaticParams() {
-  return SERVICES.map(s => ({ slug: s.slug }))
+  return SERVICES.filter(s => lienService(s.slug).startsWith('/services/')).map(s => ({ slug: s.slug }))
 }
 
 // Pages services qui ont un silo SEO dédié → canonical vers le hub
 const CANONICAL_OVERRIDES = {
   'traitement-hydrofuge-toiture': 'https://www.rt-toiture74.fr/hydrofuge-toiture',
-  'demoussage-nettoyage-toiture': 'https://www.rt-toiture74.fr/demoussage-toiture',
 }
 
 export async function generateMetadata({ params }) {
