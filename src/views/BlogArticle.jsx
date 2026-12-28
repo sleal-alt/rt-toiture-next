@@ -7,7 +7,7 @@ import { Clock, Calendar, Tag, Phone, ArrowRight, ChevronRight, CheckCircle2, Bo
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import FAQSection from "@/components/shared/FAQSection";
 import CTABand from "@/components/shared/CTABand";
-import { COMPANY, SERVICES, lienService } from "@/lib/siteData";
+import { COMPANY, AVIS_GOOGLE, SERVICES, lienService } from "@/lib/siteData";
 import { getBlogArticle, getRelatedArticles, BLOG_ARTICLES } from "@/lib/blogContent";
 import { Button } from "@/components/ui/button";
 import JsonLd from "@/components/seo/JsonLd";
@@ -133,7 +133,7 @@ function ArticleSidebar({ article }) {
       <div className="bg-yellow-50 dark:bg-yellow-950/20 border border-yellow-200 dark:border-yellow-800 rounded-2xl p-5">
         <div className="flex items-center gap-2 mb-2">
           <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-          <p className="font-bold text-sm">Note Google : 4,9/5</p>
+          <p className="font-bold text-sm">Note Google : {AVIS_GOOGLE}</p>
         </div>
         <div className="flex gap-0.5 mb-3">{[...Array(5)].map((_, i) => <Star key={i} className="w-3.5 h-3.5 text-yellow-500 fill-yellow-500" />)}</div>
         <a href={COMPANY.googleReview} target="_blank" rel="noopener noreferrer"
