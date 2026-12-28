@@ -1,14 +1,12 @@
 'use client'
 import React from "react";
-import { TESTIMONIALS } from "@/lib/siteData";
+import { AVIS_GOOGLE } from "@/lib/siteData";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
-import TestimonialCard from "@/components/shared/TestimonialCard";
+import GoogleReviews from "@/components/home/GoogleReviews";
 import CTABand from "@/components/shared/CTABand";
 import { Star } from "lucide-react";
 
 export default function Avis() {
-  const avg = (TESTIMONIALS.reduce((s, t) => s + t.rating, 0) / TESTIMONIALS.length).toFixed(1);
-
   return (
     <>
       <Breadcrumbs items={[{ label: "Avis Clients" }]} />
@@ -19,7 +17,7 @@ export default function Avis() {
             Avis Clients — Couvreur Haute-Savoie
           </h1>
           <p className="text-white/70 text-lg mb-6">
-            Découvrez les témoignages de nos clients satisfaits dans tout le département 74.
+            Ce que nos clients de Haute-Savoie écrivent sur notre fiche Google.
           </p>
           <div className="flex items-center justify-center gap-3">
             <div className="flex gap-1">
@@ -27,21 +25,12 @@ export default function Avis() {
                 <Star key={i} className="w-6 h-6 fill-secondary text-secondary" />
               ))}
             </div>
-            <span className="text-white font-heading font-bold text-2xl">{avg}/5</span>
-            <span className="text-white/60">— {TESTIMONIALS.length} avis</span>
+            <span className="text-white font-heading font-bold text-2xl">{AVIS_GOOGLE}</span>
           </div>
         </div>
       </section>
 
-      <section className="py-16 lg:py-24">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {TESTIMONIALS.map((t, i) => (
-              <TestimonialCard key={i} testimonial={t} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <GoogleReviews tous />
 
       <CTABand title="Rejoignez nos clients satisfaits" />
     </>
