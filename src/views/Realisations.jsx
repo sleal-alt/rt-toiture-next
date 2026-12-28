@@ -9,6 +9,70 @@ import { Play, X, ChevronLeft, ChevronRight } from "lucide-react";
 
 const PHOTOS = [
   {
+    url: "/images/refection-toiture-tuiles-anthracite-terminee.jpg",
+    alt: "Toiture refaite à neuf en tuiles anthracite avec arrêts de neige — RT Toiture 74",
+    title: "Réfection de toiture en tuiles anthracite — résultat final",
+    caption: "Réfection complète — tuiles anthracite et arrêts de neige posés",
+    category: "Rénovation complète",
+    label: "APRÈS",
+  },
+  {
+    url: "/images/refection-toiture-rive-habillage-metal.jpg",
+    alt: "Tuiles de rive et habillage métallique de la planche de rive — RT Toiture 74",
+    title: "Finition de rive : tuiles de rive et habillage métallique",
+    caption: "Rive terminée — tuiles de rive et habillage métallique",
+    category: "Rénovation complète",
+    label: "APRÈS",
+  },
+  {
+    url: "/images/refection-toiture-tuiles-arrets-neige.jpg",
+    alt: "Rangées d'arrêts de neige sur tuiles anthracite neuves — RT Toiture 74",
+    title: "Arrêts de neige sur toiture neuve en tuiles anthracite",
+    caption: "Arrêts de neige répartis sur le bas du pan",
+    category: "Rénovation complète",
+    label: "APRÈS",
+  },
+  {
+    url: "/images/refection-toiture-contre-lattage-voligeage.jpg",
+    alt: "Tasseaux bois neufs fixés sur l'ancien voligeage pendant une réfection de toiture — RT Toiture 74",
+    title: "Réfection de toiture : tasseaux posés sur le voligeage",
+    caption: "Étape 1 — tasseaux neufs fixés sur le voligeage",
+    category: "Rénovation complète",
+    label: "CHANTIER",
+  },
+  {
+    url: "/images/refection-toiture-ecran-sous-toiture.jpg",
+    alt: "Écran de sous-toiture Soprema déroulé sur le pan de toit — RT Toiture 74",
+    title: "Pose d'un écran de sous-toiture Soprema",
+    caption: "Étape 2 — écran de sous-toiture déroulé sur le pan",
+    category: "Rénovation complète",
+    label: "CHANTIER",
+  },
+  {
+    url: "/images/refection-toiture-pose-ecran-sous-toiture.jpg",
+    alt: "Lés d'écran de sous-toiture posés avec recouvrement, couvreur sur l'échafaudage — RT Toiture 74",
+    title: "Écran de sous-toiture : recouvrement des lés",
+    caption: "Étape 2 — recouvrement des lés de l'écran",
+    category: "Rénovation complète",
+    label: "CHANTIER",
+  },
+  {
+    url: "/images/refection-toiture-liteaux-ecran-sous-toiture.jpg",
+    alt: "Contre-lattes et liteaux posés sur l'écran de sous-toiture avant les tuiles — RT Toiture 74",
+    title: "Pose des contre-lattes et des liteaux avant les tuiles",
+    caption: "Étape 3 — contre-lattes et liteaux prêts à recevoir les tuiles",
+    category: "Rénovation complète",
+    label: "CHANTIER",
+  },
+  {
+    url: "/images/refection-toiture-planche-de-rive-bois.jpg",
+    alt: "Planche de rive en bois neuve posée en bord de toiture — RT Toiture 74",
+    title: "Remplacement de la planche de rive en bois",
+    caption: "Étape 4 — planche de rive neuve en bois",
+    category: "Rénovation complète",
+    label: "CHANTIER",
+  },
+  {
     url: "/images/avant-demossage-velux.jpg",
     alt: "Toiture avec velux avant démoussage — mousses et lichens à Annecy — RT Toiture 74",
     title: "Démoussage toiture velux avant intervention — Annecy 74",
@@ -300,6 +364,41 @@ const PHOTOS = [
 
 const VIDEOS = [
   {
+    src: "/videos/refection-toiture-pose-liteaux.mp4",
+    poster: "/images/refection-toiture-video-pose-liteaux.jpg",
+    title: "Pose des liteaux sur l'écran de sous-toiture",
+    desc: "Deux couvreurs fixent les liteaux qui porteront les tuiles, lors d'une réfection complète de toiture",
+    category: "Rénovation complète",
+    label: "CHANTIER",
+  },
+  {
+    src: "/videos/refection-toiture-support-bois.mp4",
+    poster: "/images/refection-toiture-video-support-bois.jpg",
+    title: "Préparation du support bois",
+    desc: "Tasseaux neufs fixés sur le voligeage, avant la pose de l'écran de sous-toiture",
+    category: "Rénovation complète",
+    label: "CHANTIER",
+    portrait: true,
+  },
+  {
+    src: "/videos/refection-toiture-ecran-panorama.mp4",
+    poster: "/images/refection-toiture-video-ecran-panorama.jpg",
+    title: "Écran de sous-toiture posé",
+    desc: "Vue d'ensemble du pan de toit protégé par l'écran de sous-toiture",
+    category: "Rénovation complète",
+    label: "CHANTIER",
+    portrait: true,
+  },
+  {
+    src: "/videos/refection-toiture-ecran-cheminee.mp4",
+    poster: "/images/refection-toiture-video-ecran-cheminee.jpg",
+    title: "Écran de sous-toiture autour de la cheminée",
+    desc: "De la cheminée jusqu'à la rive : la sous-toiture posée avant les liteaux et les tuiles",
+    category: "Rénovation complète",
+    label: "CHANTIER",
+    portrait: true,
+  },
+  {
     src: "/videos/avant-chantier.mp4",
     poster: "/images/avant-demossage-velux.jpg",
     title: "Toiture avant intervention",
@@ -519,7 +618,7 @@ export default function Realisations() {
                     controls
                     preload="none"
                     poster={video.poster}
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full ${video.portrait ? "object-contain bg-black" : "object-cover"}`}
                     aria-label={video.title}
                   >
                     <source src={video.src} type="video/mp4" />
