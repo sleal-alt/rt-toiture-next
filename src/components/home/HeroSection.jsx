@@ -111,7 +111,7 @@ export default function HeroSection({ heroImage }) {
               >
                 <Phone className="w-5 h-5 group-hover:animate-bounce shrink-0" />
                 <span className="flex flex-col items-start leading-tight">
-                  <span className="text-[10px] font-normal opacity-70 uppercase tracking-widest">Appel gratuit</span>
+                  <span className="text-[10px] font-normal opacity-70 uppercase tracking-widest">Appelez-nous</span>
                   <span className="text-lg font-extrabold">{COMPANY.phone}</span>
                 </span>
               </Button>

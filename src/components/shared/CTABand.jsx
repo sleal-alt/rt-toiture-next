@@ -23,7 +23,7 @@ export default function CTABand({ title, subtitle }) {
             <Button size="lg" className="bg-white text-primary hover:bg-white/90 font-bold gap-3 text-lg px-8 h-14 shadow-lg">
               <Phone className="w-5 h-5 shrink-0" />
               <span className="flex flex-col items-start leading-tight">
-                <span className="text-[10px] font-normal opacity-60 uppercase tracking-wider">Appel gratuit</span>
+                <span className="text-[10px] font-normal opacity-60 uppercase tracking-wider">Appelez-nous</span>
                 <span>{COMPANY.phone}</span>
               </span>
             </Button>
