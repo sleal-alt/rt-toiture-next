@@ -11,7 +11,7 @@ const BASE = 'https://www.rt-toiture74.fr'
 
 export const metadata = {
   title: 'Urgence Toiture Haute-Savoie — Fuite & Bâchage',
-  description: "Fuite de toiture, tuiles arrachées, dégâts après un orage en Haute-Savoie ? Bâchage et mise hors d'eau sous 24 h, du lundi au samedi. ☎ 06 69 43 41 42.",
+  description: "Fuite de toiture, tuiles arrachées, dégâts après un orage en Haute-Savoie ? Bâchage et mise hors d'eau sous 24 h. Urgences 24h/24, 7j/7. ☎ 06 69 43 41 42.",
   alternates: { canonical: `${BASE}/urgence-toiture` },
   openGraph: { url: `${BASE}/urgence-toiture`, title: 'Urgence Toiture Haute-Savoie — RT Toiture 74' },
 }
@@ -56,7 +56,7 @@ export default function UrgenceIndexPage() {
             Urgence Toiture en Haute-Savoie — Intervention sous 24 h
           </h1>
           <p className="text-white/70 text-lg max-w-2xl mx-auto">
-            Une fuite, des tuiles arrachées ou une toiture abîmée par un orage ? RT Toiture 74 met votre toiture hors d'eau sous 24 h, du lundi au samedi, puis vous propose une réparation durable.
+            Une fuite, des tuiles arrachées ou une toiture abîmée par un orage ? RT Toiture 74 répond aux urgences 24h/24 et 7j/7, met votre toiture hors d'eau sous 24 h, puis vous propose une réparation durable.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mt-8">
             <a href={COMPANY.phoneTel}>
