@@ -4,6 +4,7 @@ import { Star, ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import SectionHeading from "@/components/shared/SectionHeading";
 import { Button } from "@/components/ui/button";
+import { COMPANY } from "@/lib/siteData";
 
 const GOOGLE_REVIEW_URL = "https://share.google/9bjVg8JW1pUi7lBct";
 
@@ -206,7 +207,7 @@ const COLORS = ["bg-blue-500","bg-green-600","bg-purple-600","bg-orange-500","bg
 export default function GoogleReviews() {
   const [page, setPage] = useState(0);
   const [reviews, setReviews] = useState(REVIEWS);
-  const [meta, setMeta] = useState({ rating: 5.0, total: 16 });
+  const [meta, setMeta] = useState({ rating: COMPANY.googleRating, total: COMPANY.googleReviewCount });
 
   useEffect(() => {
     fetch('/api/reviews')
