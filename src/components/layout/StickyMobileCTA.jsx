@@ -13,7 +13,7 @@ export default function StickyMobileCTA() {
       >
         <Phone className="w-5 h-5 animate-pulse" />
         <span className="flex flex-col items-start leading-tight">
-          <span className="text-[10px] font-normal opacity-80 uppercase tracking-wider">Appel gratuit — 7j/7</span>
+          <span className="text-[10px] font-normal opacity-80 uppercase tracking-wider">Appelez-nous, 7j/7</span>
           <span>{COMPANY.phone}</span>
         </span>
       </a>
