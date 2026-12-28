@@ -8,135 +8,31 @@ import { COMPANY } from "@/lib/siteData";
 
 const GOOGLE_REVIEW_URL = "https://share.google/9bjVg8JW1pUi7lBct";
 
+// Les 23 avis de la fiche Google, mot pour mot (relevé le 28/12/2026). Pas de date : « il y a 5 jours » devenait faux.
 const REVIEWS = [
-  {
-    name: "Aaron Landauer",
-    avatar: "AL",
-    rating: 5,
-    date: "il y a 5 jours",
-    text: "Je recommande",
-    color: "bg-blue-500",
-  },
-  {
-    name: "Rose Lamberger",
-    avatar: "RL",
-    rating: 5,
-    date: "il y a 5 jours",
-    text: "Travailleurs, sérieux",
-    color: "bg-rose-500",
-  },
-  {
-    name: "Brayton Reich",
-    avatar: "BR",
-    rating: 5,
-    date: "il y a 2 semaines",
-    text: "Une expérience vraiment agréable du début à la fin. Équipe sérieuse, ponctuelle et surtout très attentive aux détails.",
-    color: "bg-green-600",
-  },
-  {
-    name: "Noa",
-    avatar: "NO",
-    rating: 5,
-    date: "il y a 2 semaines",
-    text: "Artisan très compétent professionnel et à l'écoute de vos besoins avec un très bon rapport qualité prix, je recommande vivement",
-    color: "bg-purple-600",
-  },
-  {
-    name: "Marc Adel",
-    avatar: "MA",
-    rating: 5,
-    date: "il y a 3 semaines",
-    text: "Très bonne expérience avec cette entreprise. Équipe sérieuse, professionnelle et à l'écoute. Travail soigné, ponctualité et très bon contact. Je recommande sans hésiter !",
-    color: "bg-orange-500",
-  },
-  {
-    name: "PL-Couverture93",
-    avatar: "PL",
-    rating: 5,
-    date: "il y a 4 semaines",
-    text: "Artisan couvreur très sérieux et professionnel. Très bon contact, à l'écoute et de bon conseil. Personne ponctuelle, honnête et fiable. Je recommande vivement cet artisan pour son sérieux et son professionnalisme !",
-    color: "bg-teal-600",
-  },
-  {
-    name: "Dan Houzet",
-    avatar: "DH",
-    rating: 5,
-    date: "il y a 4 semaines",
-    text: "Je vous recommande Mr Reinhard, professionnel et à l'écoute de ses clients",
-    color: "bg-indigo-600",
-  },
-  {
-    name: "County Scheitz",
-    avatar: "CS",
-    rating: 5,
-    date: "il y a 7 semaines",
-    text: "Je recommande l'entreprise Reinhart pour la qualité de son travail, sa ponctualité et son professionnalisme.",
-    color: "bg-amber-600",
-  },
-  {
-    name: "Janick (Janickson)",
-    avatar: "JJ",
-    rating: 5,
-    date: "il y a 9 semaines",
-    text: "Très satisfait de l'intervention de Mr Reinhart à mon domicile. Travail soigné et professionnel. Le résultat est impeccable. Je recommande vivement cette entreprise pour son sérieux.",
-    color: "bg-cyan-600",
-  },
-  {
-    name: "AZ Renovation",
-    avatar: "AZ",
-    rating: 5,
-    date: "il y a 4 mois",
-    text: "Super artisan je recommande",
-    color: "bg-pink-600",
-  },
-  {
-    name: "Rangi Doerr",
-    avatar: "RD",
-    rating: 5,
-    date: "il y a 4 mois",
-    text: "Très satisfait du professionnalisme de Monsieur Reinhardt. Intervention rapide, travail minutieux et résultat irréprochable. Je recommande vivement ses services.",
-    color: "bg-blue-600",
-  },
-  {
-    name: "Lygie Richar",
-    avatar: "LR",
-    rating: 5,
-    date: "il y a 4 mois",
-    text: "Je recommande vivement M Reinhart ! Très professionnel, sérieux et fiable, avec un vrai savoir-faire. Les tarifs sont corrects et transparents, sans mauvaise surprise.",
-    color: "bg-emerald-600",
-  },
-  {
-    name: "Marc R",
-    avatar: "MR",
-    rating: 5,
-    date: "il y a 4 mois",
-    text: "Très satisfait du travail de Monsieur Reinhardt. Intervention rapide, travail soigné et résultat impeccable. Je recommande sans hésitation.",
-    color: "bg-violet-600",
-  },
-  {
-    name: "Miri Adolphe",
-    avatar: "MA",
-    rating: 5,
-    date: "il y a 5 mois",
-    text: "M. Reinhart est un couvreur très sérieux et professionnel. Personne fiable, ponctuelle et à l'écoute, avec un vrai sens du détail. On sent tout de suite le sérieux et le professionnalisme. Je recommande sans hésitation.",
-    color: "bg-red-600",
-  },
-  {
-    name: "Natou Ziegler",
-    avatar: "NZ",
-    rating: 5,
-    date: "il y a 5 mois",
-    text: "Je recommande vivement cette entreprise, intervient très rapidement et donne de bons conseils.",
-    color: "bg-yellow-600",
-  },
-  {
-    name: "Louis Antoine Hoffmann",
-    avatar: "LH",
-    rating: 5,
-    date: "il y a 5 mois",
-    text: "Je recommande vivement M. Reinhardt ! Son professionnalisme est irréprochable : travail soigné, respect des délais et grande attention aux détails.",
-    color: "bg-lime-600",
-  },
+  { name: "Marc Adel", avatar: "MA", rating: 5, color: "bg-blue-500", text: "Très bonne expérience avec cette entreprise. Équipe sérieuse, professionnelle et à l’écoute. Travail soigné, ponctualité et très bon contact. Je recommande sans hésiter !" },
+  { name: "Evan (Evan)", avatar: "EE", rating: 5, color: "bg-green-600", text: "Équipe sérieuse, ponctuelle et agréable, avec une communication claire. On sent qu’ils prennent le temps de faire les choses correctement. Je recommande sans hésiter." },
+  { name: "Rangi Doerr", avatar: "RD", rating: 5, color: "bg-purple-600", text: "Très satisfait du professionnalisme de Monsieur Reinhardt. Intervention rapide, travail minutieux et résultat irréprochable. Je recommande vivement ses services." },
+  { name: "Janick (Janickson)", avatar: "JJ", rating: 5, color: "bg-orange-500", text: "Très satisfait de l'intervention de Mr Reinhart à mon domicile. Travail soigné et professionnel. Le résultat est impeccable. Je recommande vivement cette entreprise pour son sérieux." },
+  { name: "gilles mergnat", avatar: "GM", rating: 5, color: "bg-rose-500", text: "Un artisan vraiment sérieux et agréable pour un travail de qualité. Toujours à l'écoute de vos besoins et très serviable. Je recommande sans hésiter." },
+  { name: "Marc R", avatar: "MR", rating: 5, color: "bg-teal-600", text: "Très satisfait du travail de Monsieur Reinhardt. Intervention rapide, travail soigné et résultat impeccable. Je recommande sans hésitation." },
+  { name: "Noa", avatar: "N", rating: 5, color: "bg-indigo-600", text: "Artisan très compétent professionnel et à l’écoute de vos besoins avec un très bon rapport qualité prix, je recommande vivement" },
+  { name: "PL- Couverture93", avatar: "PC", rating: 5, color: "bg-amber-600", text: "Artisan couvreur très sérieux et professionnel. Très bon contact, à l’écoute et de bon conseil. Personne ponctuelle, honnête et fiable. Je recommande vivement cet artisan pour son sérieux et son professionnalisme !" },
+  { name: "Miri Adolphe", avatar: "MA", rating: 5, color: "bg-cyan-600", text: "M. Reinhart est un couvreur très sérieux et professionnel. Personne fiable, ponctuelle et à l’écoute, avec un vrai sens du détail. On sent tout de suite le sérieux et le professionnalisme. Je recommande sans hésitation." },
+  { name: "County Scheitz", avatar: "CS", rating: 5, color: "bg-pink-600", text: "Je recommande l’entreprise Reinhart Pour la qualité de son travail, sa ponctualité et son professionnalisme." },
+  { name: "County Adel", avatar: "CA", rating: 5, color: "bg-blue-500", text: "Artisan très serieux et professionnel satisfait des travaux professionnels jusqu’à la fin je recommande" },
+  { name: "Natou Ziegler", avatar: "NZ", rating: 5, color: "bg-green-600", text: "Je recommande vivement cette entreprise intervient très rapidement et donne de bons conseils" },
+  { name: "Nielsen Munck", avatar: "NM", rating: 5, color: "bg-purple-600", text: "Je recommande mr reinhardt pour tout travaux de couverture un artisan très sérieux" },
+  { name: "Aurelie Degeneve", avatar: "AD", rating: 5, color: "bg-orange-500", text: "Entreprise de confiance. Un travail de qualité. Super rapport qualité prix" },
+  { name: "Henri Malla", avatar: "HM", rating: 5, color: "bg-rose-500", text: "Travail très soigné et sérieux. Je recommande vivement cette entreprise" },
+  { name: "Nathalie Weiss", avatar: "NW", rating: 5, color: "bg-teal-600", text: "Artisan, ponctuel sérieux et de très bons conseils, je recommande" },
+  { name: "valerie gallo", avatar: "VG", rating: 5, color: "bg-indigo-600", text: "Entreprise sérieuse que je recommande pour son très bon travail." },
+  { name: "Mende Martini", avatar: "MM", rating: 5, color: "bg-amber-600", text: "Artisan très sérieux, je vous le recommande" },
+  { name: "Brayton Reich", avatar: "BR", rating: 5, color: "bg-cyan-600", text: "Une expérience vraiment agréable du début à la fin. Équipe sérieuse, ponctuelle et surtout très attentive aux détails. On sent immédiatement le professionnalisme et le respect du client. Communication claire, personne de confiance et résultat à la hauteur des attentes. Je recommande sans hésiter !" },
+  { name: "Lygie Richar", avatar: "LR", rating: 5, color: "bg-pink-600", text: "Je recommande vivement M Reinhart ! Très professionnel, sérieux et fiable, avec un vrai savoir-faire. Les tarifs sont corrects et transparents, sans mauvaise surprise. Très bons conseils, ponctuel et à l’écoute. C’est rare de trouver un artisan aussi compétent et honnête. Je referai appel à lui sans hésiter !" },
+  { name: "Sacha Guevara", avatar: "SG", rating: 5, color: "bg-blue-500", text: "Artisan sérieux, je recommande" },
+  { name: "AZ Renovation", avatar: "AR", rating: 5, color: "bg-green-600", text: "Super artisan je recommande" },
+  { name: "Louis antoine Hoffmann", avatar: "LA", rating: 5, color: "bg-purple-600", text: "Je recommande vivement M. Reinhardt ! Son professionnalisme est irréprochable : travail soigné, respect des délais et grande attention aux détails. C’est également une personne de confiance, transparente dans ses conseils et honnête dans ses tarifs, ce qui est très appréciable. On peut lui confier ses travaux en toute tranquillité. Je n’hésiterai pas à faire appel à lui à nouveau !" },
 ];
 
 function GoogleLogo() {
@@ -195,7 +91,7 @@ function ReviewCard({ review, index }) {
             <path d="M9 12l2 2 4-4" stroke="#34A853" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             <circle cx="12" cy="12" r="10" stroke="#34A853" strokeWidth="1.5"/>
           </svg>
-          Avis vérifié
+          Avis Google
         </span>
       </div>
     </motion.div>
@@ -204,7 +100,8 @@ function ReviewCard({ review, index }) {
 
 const COLORS = ["bg-blue-500","bg-green-600","bg-purple-600","bg-orange-500","bg-rose-500","bg-teal-600","bg-indigo-600","bg-amber-600","bg-cyan-600","bg-pink-600"];
 
-export default function GoogleReviews() {
+// tous : affiche tous les avis d'un coup (page des avis), au lieu de quatre par quatre.
+export default function GoogleReviews({ tous = false }) {
   const [page, setPage] = useState(0);
   const [reviews, setReviews] = useState(REVIEWS);
   const [meta, setMeta] = useState({ rating: COMPANY.googleRating, total: COMPANY.googleReviewCount });
@@ -214,14 +111,14 @@ export default function GoogleReviews() {
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         if (data?.reviews?.length) {
-          setReviews(data.reviews.map((r, i) => ({ ...r, color: COLORS[i % COLORS.length] })));
+          if (!tous) setReviews(data.reviews.map((r, i) => ({ ...r, color: COLORS[i % COLORS.length] })));
           setMeta({ rating: data.rating, total: data.total });
         }
       })
       .catch(() => {});
   }, []);
 
-  const perPage = 4;
+  const perPage = tous ? reviews.length : 4;
   const totalPages = Math.ceil(reviews.length / perPage);
   const visible = reviews.slice(page * perPage, page * perPage + perPage);
 
@@ -229,9 +126,9 @@ export default function GoogleReviews() {
     <section className="py-20 lg:py-28 bg-gray-50">
       <div className="max-w-7xl mx-auto px-6">
         <SectionHeading
-          badge="Avis Google Vérifiés"
+          badge="Avis Google"
           title="Ce que Disent nos Clients"
-          subtitle="Tous nos avis sont authentiques et vérifiés par Google."
+          subtitle="Les avis laissés par nos clients sur notre fiche Google."
         />
 
         {/* Rating summary — style Trustindex */}
