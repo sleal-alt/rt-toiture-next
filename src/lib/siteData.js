@@ -19,6 +19,10 @@ export const COMPANY = {
   certification: "RGE",
 };
 
+// Démoussage : une seule page principale, /demoussage-toiture (Renk, 28/12/2026). Avant, deux pages traitaient le même
+// sujet et se faisaient concurrence. L'ancienne adresse /services/demoussage-nettoyage-toiture y renvoie.
+export const lienService = (slug) => slug === "demoussage-nettoyage-toiture" ? "/demoussage-toiture" : `/services/${slug}`;
+
 export const SERVICES = [
   {
     slug: "demoussage-nettoyage-toiture",
