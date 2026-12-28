@@ -13,11 +13,21 @@ export const COMPANY = {
   mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2788.5!2d6.0594!3d45.8715!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478b8f0b0a3c0001%3A0x0!2zNDXCsDUyJzE3LjQiTiA2wrAwMyczMy44IkU!5e0!3m2!1sfr!2sfr!4v1715000000000!5m2!1sfr!2sfr",
   googleBusiness: "https://share.google/9bjVg8JW1pUi7lBct",
   googleReview: "https://share.google/9bjVg8JW1pUi7lBct",
-  googleRating: 4.9,
-  googleReviewCount: 8,
+  // Note et nombre d'avis de la fiche Google : le seul endroit à changer pour tout le site (relevé le 28/12/2026).
+  googleRating: 5,
+  googleReviewCount: 23,
   guarantee: "10 ans",
   certification: "RGE",
 };
+
+const NOTE_GOOGLE = String(COMPANY.googleRating).replace(".", ",");
+export const AVIS_GOOGLE = `${NOTE_GOOGLE}/5 · ${COMPANY.googleReviewCount}\u00a0avis`;
+
+// Les textes déjà écrits citent la note et le nombre d'avis du jour où ils ont été rédigés : on affiche ceux d'aujourd'hui.
+export const avisAJour = (texte) => String(texte || "").replace(
+  /\b5(\/5| sur 5)([^.<]{0,60}?)\b\d+(\s)avis\b/g,
+  (_, sur, entre, espace) => `${NOTE_GOOGLE}${sur}${entre}${COMPANY.googleReviewCount}${espace}avis`,
+);
 
 // Démoussage : une seule page principale, /demoussage-toiture (Renk, 28/12/2026). Avant, deux pages traitaient le même
 // sujet et se faisaient concurrence. L'ancienne adresse /services/demoussage-nettoyage-toiture y renvoie.
