@@ -1,4 +1,4 @@
-import { SERVICES, COMMUNES, communesDe } from '@/lib/siteData'
+import { SERVICES, COMMUNES, communesDe, lienService } from '@/lib/siteData'
 import { BLOG_ARTICLES } from '@/lib/blogContent'
 import { URGENCE_REPARATION_SLUGS } from '@/lib/urgenceReparationCommunes'
 import { renkPage } from '@/lib/renkPages'
@@ -45,7 +45,7 @@ export default function sitemap() {
     { url: `${BASE}/blog`, changeFrequency: 'weekly', priority: 0.80 },
   ]
 
-  const servicePages = SERVICES.map(s => ({
+  const servicePages = SERVICES.filter(s => lienService(s.slug).startsWith('/services/')).map(s => ({
     url: `${BASE}/services/${s.slug}`,
     changeFrequency: 'monthly',
     priority: 0.92,
