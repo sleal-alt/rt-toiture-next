@@ -2,7 +2,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { COMPANY, SERVICES, COMMUNES, communesDe, lienService } from "@/lib/siteData";
+import { COMPANY, AVIS_GOOGLE, SERVICES, COMMUNES, communesDe, lienService } from "@/lib/siteData";
 import { URGENCE_REPARATION_SLUGS } from "@/lib/urgenceReparationCommunes";
 import { Phone, Mail, MapPin, Clock, Shield, Award, Star, ExternalLink } from "lucide-react";
 import GoogleReviewButton from "@/components/shared/GoogleReviewButton";
@@ -83,7 +83,7 @@ export default function Footer() {
             <div className="flex gap-0.5">
               {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 fill-yellow-400 text-yellow-400" />)}
             </div>
-            <span className="text-xs text-accent-foreground/80 font-medium">4,9 — 8 avis</span>
+            <span className="text-xs text-accent-foreground/80 font-medium">{AVIS_GOOGLE}</span>
             <ExternalLink className="w-3 h-3 text-accent-foreground/50" />
           </a>
 

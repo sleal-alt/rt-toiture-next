@@ -5,6 +5,7 @@ import CommunePhotoGallery from '@/components/shared/CommunePhotoGallery'
 import GoogleReviews from '@/components/home/GoogleReviews'
 import CTABand from '@/components/shared/CTABand'
 import { hasUrgenceReparation } from '@/lib/urgenceReparationCommunes'
+import { avisAJour } from '@/lib/siteData'
 
 const BASE = 'https://www.rt-toiture74.fr'
 
@@ -31,8 +32,8 @@ export default function RenkPage({ page, commune, chemin, service, ctaTitle }) {
     areaServed: { '@type': 'City', name: commune.name, postalCode: commune.code, addressCountry: 'FR' },
   }
   // Une seule page démoussage (28/12/2026) : les textes déjà écrits citent encore l'ancienne adresse.
-  const html = String(page.html || '').replaceAll('/services/demoussage-nettoyage-toiture', '/demoussage-toiture')
-  const faqs = Array.isArray(page.faqs) ? page.faqs.filter(f => f && f.q && f.a) : []
+  const html = avisAJour(page.html).replaceAll('/services/demoussage-nettoyage-toiture', '/demoussage-toiture')
+  const faqs = Array.isArray(page.faqs) ? page.faqs.filter(f => f && f.q && f.a).map(f => ({ ...f, a: avisAJour(f.a) })) : []
   const faqSchema = faqs.length ? {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',

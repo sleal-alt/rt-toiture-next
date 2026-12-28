@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { COMPANY } from "@/lib/siteData";
+import { COMPANY, AVIS_GOOGLE } from "@/lib/siteData";
 import { Phone, ArrowRight, Shield, Clock, Star, Award, Zap, MessageCircle, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 const TRUST_ITEMS = [
   { icon: Shield,       label: "Certifié RGE",    color: "text-emerald-400" },
   { icon: Clock,        label: "Urgence 24h/24",    color: "text-secondary" },
-  { icon: Star,         label: "4.9/5 · 80+ avis",color: "text-yellow-400" },
+  { icon: Star,         label: AVIS_GOOGLE,       color: "text-yellow-400" },
   { icon: Award,        label: "Garantie 10 ans", color: "text-blue-400" },
 ];
 
