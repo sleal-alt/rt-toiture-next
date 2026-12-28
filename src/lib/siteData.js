@@ -143,17 +143,6 @@ export const COMMUNES = [
 // Métiers publiés par commune (Renk) : sans « metiers », la commune a ses 4 pages.
 export const communesDe = (metier) => COMMUNES.filter((c) => !c.metiers || c.metiers.includes(metier));
 
-export const TESTIMONIALS = [
-  { name: "Marie L.", location: "Annecy", rating: 5, text: "Travail impeccable sur notre toiture. Timothée est ponctuel, professionnel et le résultat est parfait. Notre toit a retrouvé sa jeunesse ! Je recommande vivement.", service: "Démoussage et traitement hydrofuge" },
-  { name: "Pierre D.", location: "Bonneville", rating: 5, text: "Intervention rapide suite à une fuite après les fortes pluies. Réparation efficace et durable. Un artisan de confiance qui connaît son métier.", service: "Réparation toiture" },
-  { name: "Sophie M.", location: "Annemasse", rating: 5, text: "Excellent rapport qualité-prix pour le nettoyage complet de notre toiture. Le traitement hydrofuge garanti 10 ans nous rassure pour l'avenir.", service: "Nettoyage + hydrofuge" },
-  { name: "Jean-Marc R.", location: "Chamonix", rating: 5, text: "En montagne, il faut un couvreur qui comprend les contraintes climatiques. Timothée a su adapter ses solutions à notre altitude. Résultat parfait.", service: "Couverture complète" },
-  { name: "Isabelle C.", location: "Megève", rating: 5, text: "Rénovation complète de notre toiture de chalet. Un travail soigné, dans les délais et conforme au devis. Nous sommes ravis du résultat.", service: "Rénovation toiture chalet" },
-  { name: "François B.", location: "Cluses", rating: 5, text: "Pose d'étanchéité EPDM sur notre toit terrasse. Intervention propre et professionnelle. Plus aucune infiltration depuis les travaux.", service: "Étanchéité EPDM" },
-  { name: "Christine G.", location: "Sallanches", rating: 5, text: "La zinguerie a été entièrement refaite avec goût. Les gouttières et descentes sont parfaitement intégrées. Artisan très compétent.", service: "Zinguerie complète" },
-  { name: "Alain P.", location: "Saint-Julien-en-Genevois", rating: 5, text: "Devis clair, travail rapide et résultat au-delà de nos attentes. Le traitement fongicide a totalement transformé l'aspect de notre toit.", service: "Traitement fongicide" },
-];
-
 export const BLOG_IDEAS = [
   { title: "Quel prix pour refaire une toiture en Haute-Savoie ?", slug: "prix-refaire-toiture-haute-savoie" },
   { title: "Comment détecter une fuite de toiture ?", slug: "detecter-fuite-toiture" },
