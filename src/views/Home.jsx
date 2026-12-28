@@ -8,7 +8,6 @@ import ServicesPreview from "@/components/home/ServicesPreview";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import ArtisanLocal from "@/components/home/ArtisanLocal";
 import BeforeAfterSlider from "@/components/home/BeforeAfterSlider";
-import TestimonialsSection from "@/components/home/TestimonialsSection";
 import GoogleReviews from "@/components/home/GoogleReviews";
 
 import RGEBadge from "@/components/home/RGEBadge";
@@ -72,7 +71,6 @@ export default function Home() {
       <WhyChooseUs />
       <BeforeAfterSlider />
       <RGEBadge />
-      <TestimonialsSection />
       <GoogleReviews />
       <MapSection />
       <FAQSection faqs={HOME_FAQS} />
