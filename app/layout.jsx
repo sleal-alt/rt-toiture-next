@@ -126,6 +126,8 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <Providers>{children}</Providers>
+        {/* Compte les clics sur le numéro, l'e-mail et la demande de devis. Aucun cookie, aucune donnée personnelle. */}
+        <script src="https://renk-relay.carlcarre69.workers.dev/t.js?c=c_1782654054062" defer />
       </body>
     </html>
   )
