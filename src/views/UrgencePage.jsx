@@ -63,7 +63,7 @@ function getUrgenceContent(commune) {
   const faqs = [
     ...data.faq,
     extra.faq,
-    { q: `Quels sont vos horaires d'intervention à ${name} ?`, a: `Nous intervenons du lundi au samedi, sous 24 h selon la météo et les urgences en cours. Le dimanche, laissez-nous un message au ${COMPANY.phone} : nous vous rappelons dès que possible.` },
+    { q: `Quels sont vos horaires d'intervention à ${name} ?`, a: `Pour une urgence, appelez le ${COMPANY.phone} à toute heure, 24h/24 et 7j/7. Nous intervenons sous 24 h, selon la météo et les urgences en cours.` },
     { q: "Le bâchage suffit-il à régler le problème ?", a: "Non, c'est une protection provisoire qui évite que les dégâts s'aggravent. Une fois la toiture hors d'eau, nous recherchons l'origine de la fuite et vous remettons un devis pour la réparation durable." },
   ].map(f => ({ question: f.q, answer: f.a }))
 
