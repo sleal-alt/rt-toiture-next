@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { SERVICES, COMMUNES, communesDe } from "@/lib/siteData";
+import { SERVICES, COMMUNES, communesDe, lienService } from "@/lib/siteData";
 import { ArrowRight, MapPin } from "lucide-react";
 
 // Mapping service slug → chemin silo commune
@@ -43,7 +43,7 @@ export default function InternalLinksBlock({ slug, serviceName }) {
             {otherServices.map(s => (
               <li key={s.slug}>
                 <Link
-                  href={`/services/${s.slug}`}
+                  href={lienService(s.slug)}
                   className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition group"
                 >
                   <ArrowRight className="w-3.5 h-3.5 shrink-0 group-hover:translate-x-0.5 transition-transform" />
